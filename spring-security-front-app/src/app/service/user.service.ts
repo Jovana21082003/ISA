@@ -17,7 +17,7 @@ export class UserService {
   }
 
   getMyInfo() {
-    return this.apiService.get(this.config.whoami_url)
+    return this.apiService.get(this.config.whoami_url, true)
       .pipe(map(user => {
         this.currentUser = user;
         return user;
@@ -25,7 +25,8 @@ export class UserService {
   }
 
   getAll() {
-    return this.apiService.get(this.config.users_url);
+    return this.apiService.get(this.config.users_url, true)
+
   }
 
 }

@@ -9,10 +9,23 @@
 
             <form #loginForm="ngForm" (ngSubmit)="onSubmit()" *ngIf="!submitted" [formGroup]="form">
                 <mat-form-field>
-                    <input formControlName="username" matInput placeholder="user/admin" required>
+                  <input formControlName="email" matInput placeholder="Email" required>
+                    <mat-error *ngIf="email?.touched && email?.hasError('required')">
+                     Email is required.
+                     </mat-error>
+                    <mat-error *ngIf="email?.touched && email?.hasError('email')">
+                     Email format is not valid.
+         </mat-error>
                 </mat-form-field>
+
                 <mat-form-field>
                     <input formControlName="password" matInput placeholder="123" required type="password">
+                    <mat-error *ngIf="password?.touched && password?.hasError('required')">
+                        Password is required.
+                    </mat-error>
+                    <mat-error *ngIf="password?.touched && password?.hasError('minlength')">
+                      Password must be at least 8 characters.
+                     </mat-error>
                 </mat-form-field>
                 <button [disabled]="!loginForm.form.valid" color="primary" mat-raised-button
                     type="submit">Login</button>

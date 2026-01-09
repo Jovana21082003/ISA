@@ -25,22 +25,17 @@ export class ApiService {
 
   constructor(private http: HttpClient) { }
 
-  get(path: string, args?: any): Observable<any> {
-    const options = {
-      headers: this.headers,
-    };
+get(url: string, useAuth: boolean = false) {
+  const headers = useAuth ? this.authHeaders() : { 'Content-Type': 'application/json' };
+  return this.http.get(url, { headers, observe: 'response' });
+}
 
-    if (args) {
-     // options['params'] = this.serialize(args);
-    }
 
-    return this.http.get(path, options)
-      .pipe(catchError(this.checkError.bind(this)));
-  }
+post(url: string, body: any, headers?: any, useAuth: boolean = false) {
+  const finalHeaders = useAuth ? this.authHeaders() : (headers ?? { 'Content-Type': 'application/json' });
+  return this.http.post(url, body, { headers: finalHeaders, observe: 'response' });
+}
 
-  post(path: string, body: any, customHeaders?: HttpHeaders): Observable<any> {
-    return this.request(path, body, RequestMethod.Post, customHeaders);
-  }
 
   put(path: string, body: any): Observable<any> {
     return this.request(path, body, RequestMethod.Put);
@@ -80,5 +75,14 @@ export class ApiService {
   private looseInvalid(a: string | number): boolean {
     return a === '' || a === null || a === undefined;
   }
+
+  private authHeaders() {
+  const token = localStorage.getItem('jwt');
+  return {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  };
+}
+
 
 }

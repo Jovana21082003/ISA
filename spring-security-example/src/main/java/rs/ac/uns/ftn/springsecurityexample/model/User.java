@@ -41,6 +41,9 @@ public class User implements UserDetails {
     @Column(name = "email")
     private String email;
 
+    @Column(name = "address")
+    private String address;
+
     @Column(name = "enabled")
     private boolean enabled;
 
@@ -68,6 +71,15 @@ public class User implements UserDetails {
     public void setUsername(String username) {
         this.username = username;
     }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
 
     public String getPassword() {
         return password;

@@ -32,6 +32,9 @@ public class UserServiceImpl implements UserService {
 		return userRepository.findByUsername(username);
 	}
 
+	public User findByEmail(String email) throws UsernameNotFoundException {
+		return userRepository.findByEmail(email);
+	}
 	public User findById(Long id) throws AccessDeniedException {
 		return userRepository.findById(id).orElseGet(null);
 	}
@@ -51,7 +54,7 @@ public class UserServiceImpl implements UserService {
 		
 		u.setFirstName(userRequest.getFirstname());
 		u.setLastName(userRequest.getLastname());
-		u.setEnabled(true);
+		u.setEnabled(false);
 		u.setEmail(userRequest.getEmail());
 
 		// u primeru se registruju samo obicni korisnici i u skladu sa tim im se i dodeljuje samo rola USER
@@ -59,6 +62,11 @@ public class UserServiceImpl implements UserService {
 		u.setRoles(roles);
 		
 		return this.userRepository.save(u);
+	}
+
+	@Override
+	public User saveUser(User user) {
+		return userRepository.save(user);
 	}
 
 }

@@ -44,4 +44,29 @@
     cursor: auto;
     color: #FFFFFF;
   }
+
+mat-form-field { width: 100%; }
+
+mat-error {
+  white-space: normal;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+p.success, p.error, p.info {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+
+.mat-mdc-form-field-error-wrapper {
+  overflow: visible;
+}
+
+
   

@@ -54,13 +54,24 @@ export class SignUpComponent implements OnInit {
       });
     // get return url from route parameters or default to '/'
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
-    this.form = this.formBuilder.group({
-      username: ['', Validators.compose([Validators.required, Validators.minLength(3), Validators.maxLength(64)])],
-      password: ['', Validators.compose([Validators.required, Validators.minLength(3), Validators.maxLength(32)])],
-      firstname: [''],
-      lastname: [''],
-      email: ['']
-    });
+ this.form = this.formBuilder.group({
+  email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+  username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(64)]],
+
+  password: ['', [
+    Validators.required,
+    Validators.minLength(8),
+    Validators.maxLength(64),
+    Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,64}$/)
+  ]],
+
+  confirmPassword: ['', [Validators.required]],
+
+  firstname: ['', [Validators.required, Validators.maxLength(64)]],
+  lastname: ['', [Validators.required, Validators.maxLength(64)]],
+  address: ['', [Validators.required, Validators.maxLength(128)]],
+}, { validators: this.passwordsMatchValidator });
+
   }
 
   ngOnDestroy() {
@@ -75,21 +86,50 @@ export class SignUpComponent implements OnInit {
     this.notification;
     this.submitted = true;
 
-    this.authService.signup(this.form.value)
-      .subscribe(data => {
-        console.log(data);
-        this.authService.login(this.form.value).subscribe(() => {
-          this.userService.getMyInfo().subscribe();
-        });
-        this.router.navigate([this.returnUrl]);
-      },
-        error => {
-          this.submitted = false;
-          console.log('Sign up error');
-          this.notification = { msgType: 'error', msgBody: error['error'].message };
-        });
+    this.authService.signup(this.form.value).subscribe(
+     () => {
+    this.submitted = false;
+    this.router.navigate(['/login'], {
+      queryParams: {
+        msgType: 'success',
+        msgBody: 'Registration successful. Check your email to activate your account before logging in.'
+      }
+    });
+  },
+ (error) => {
+  this.submitted = false;
+
+  const msg = error?.error?.message;
+  const errors = error?.error?.errors;
+
+  if (errors && typeof errors === 'object') {
+    const lines = Object.keys(errors).map(k => `${k}: ${errors[k]}`);
+    this.notification = { msgType: 'error', msgBody: lines.join('\n') };
+    return;
+  }
+
+  this.notification = { msgType: 'error', msgBody: msg || 'Sign up failed.' };
+}
+
+);
+
 
   }
+
+  passwordsMatchValidator(group: FormGroup) {
+  const p = group.get('password')?.value;
+  const cp = group.get('confirmPassword')?.value;
+  return p === cp ? null : { passwordsMismatch: true };
+}
+
+get email() { return this.form.get('email'); }
+get username() { return this.form.get('username'); }
+get password() { return this.form.get('password'); }
+get confirmPassword() { return this.form.get('confirmPassword'); }
+get firstname() { return this.form.get('firstname'); }
+get lastname() { return this.form.get('lastname'); }
+get address() { return this.form.get('address'); }
+
 
 
 }

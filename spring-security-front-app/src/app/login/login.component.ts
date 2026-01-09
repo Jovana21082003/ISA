@@ -53,9 +53,10 @@ export class LoginComponent implements OnInit {
     // get return url from route parameters or default to '/'
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
     this.form = this.formBuilder.group({
-      username: ['', Validators.compose([Validators.required, Validators.minLength(3), Validators.maxLength(64)])],
-      password: ['', Validators.compose([Validators.required, Validators.minLength(3), Validators.maxLength(32)])]
-    });
+    email: ['', Validators.compose([Validators.required, Validators.email, Validators.maxLength(254)])],
+    password: ['', Validators.compose([Validators.required, Validators.minLength(8), Validators.maxLength(64)])],
+});
+
   }
 
   ngOnDestroy() {
@@ -71,17 +72,32 @@ export class LoginComponent implements OnInit {
     this.notification;
     this.submitted = true;
 
-    this.authService.login(this.form.value)
-      .subscribe(data => {
-        console.log(data);
-          this.userService.getMyInfo().subscribe();
-          this.router.navigate([this.returnUrl]);
-        },
-        error => {
-          console.log(error);
-          this.submitted = false;
-          this.notification = {msgType: 'error', msgBody: 'Incorrect username or password.'};
-        });
+    this.authService.login(this.form.value).subscribe(
+  () => {
+    this.userService.getMyInfo().subscribe();
+    this.router.navigate([this.returnUrl]);
+  },
+ (error) => {
+  this.submitted = false;
+
+  const msg = error?.error?.message;
+  const errors = error?.error?.errors;
+
+  if (errors && typeof errors === 'object') {
+    const lines = Object.keys(errors).map(k => `${k}: ${errors[k]}`);
+    this.notification = { msgType: 'error', msgBody: lines.join('\n') };
+    return;
   }
+
+  this.notification = { msgType: 'error', msgBody: msg || 'Login failed.' };
+}
+
+);
+
+  }
+
+  get email() { return this.form.get('email'); }
+  get password() { return this.form.get('password'); }
+
 
 }
