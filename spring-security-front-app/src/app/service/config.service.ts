@@ -39,4 +39,8 @@ export class ConfigService {
     return this._signup_url;
   }
 
+  getApiUrl(): string {
+    return 'http://localhost:8082';
+  }
+
 }

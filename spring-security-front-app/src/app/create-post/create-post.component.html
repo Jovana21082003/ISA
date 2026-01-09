@@ -1,0 +1,106 @@
+<div class="create-post-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Create New Post</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="Enter post title" required>
+          <mat-error *ngIf="postForm.get('title')?.hasError('required')">
+            Title is required
+          </mat-error>
+          <mat-error *ngIf="postForm.get('title')?.hasError('maxlength')">
+            Title must be less than 255 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description"
+                    placeholder="Enter post description"
+                    rows="5"></textarea>
+          <mat-error *ngIf="postForm.get('description')?.hasError('maxlength')">
+            Description must be less than 5000 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Location (Optional)</mat-label>
+          <input matInput formControlName="location" placeholder="Enter location">
+        </mat-form-field>
+
+        <div class="tags-section">
+          <mat-form-field appearance="outline" class="tag-input">
+            <mat-label>Tags</mat-label>
+            <input matInput [(ngModel)]="currentTag"
+                   [ngModelOptions]="{standalone: true}"
+                   placeholder="Add tags"
+                   (keyup.enter)="addTag()">
+          </mat-form-field>
+          <button mat-raised-button type="button" color="primary" (click)="addTag()" class="add-tag-btn">
+            Add Tag
+          </button>
+        </div>
+
+        <div class="tags-display" *ngIf="tags.length > 0">
+          <mat-chip-listbox>
+            <mat-chip-option *ngFor="let tag of tags" (removed)="removeTag(tag)">
+              {{tag}}
+              <button matChipRemove>
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-option>
+          </mat-chip-listbox>
+        </div>
+
+        <div class="file-upload-section">
+          <div class="upload-box">
+            <label class="upload-label">Thumbnail Image *</label>
+            <input type="file" accept="image/*" (change)="onThumbnailSelected($event)" #thumbnailInput hidden>
+            <button mat-raised-button type="button" (click)="thumbnailInput.click()">
+              Choose Thumbnail
+            </button>
+            <div *ngIf="thumbnailPreview" class="preview-container">
+              <img [src]="thumbnailPreview" alt="Thumbnail preview" class="thumbnail-preview">
+            </div>
+          </div>
+
+          <div class="upload-box">
+            <label class="upload-label">Video File (MP4, max 200MB) *</label>
+            <input type="file" accept="video/mp4" (change)="onVideoSelected($event)" #videoInput hidden>
+            <button mat-raised-button type="button" (click)="videoInput.click()">
+              Choose Video
+            </button>
+            <div *ngIf="videoName" class="file-name">
+              <mat-icon>video_library</mat-icon>
+              <span>{{videoName}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          <mat-error>{{errorMessage}}</mat-error>
+        </div>
+
+        <div *ngIf="isUploading" class="upload-progress">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Uploading post... Please wait.</p>
+        </div>
+
+        <mat-card-actions class="actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="isUploading">
+            Create Post
+          </button>
+          <button mat-raised-button type="button" (click)="cancel()" [disabled]="isUploading">
+            Cancel
+          </button>
+        </mat-card-actions>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+

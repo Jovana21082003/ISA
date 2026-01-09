@@ -1,27 +1,31 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
-import {HttpClientModule} from '@angular/common/http';
+import { NgModule } from '@angular/core';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { AngularMaterialModule } from './angular-material/angular-material.module';
+
 import { CardComponent } from './card/card.component';
 import { HomeComponent } from './home/home.component';
 import { HeaderComponent } from './header/header.component';
 import { LoginComponent } from './login/login.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
+import { CreatePostComponent } from './create-post/create-post.component';
+import { PostsListComponent } from './posts-list/posts-list.component';
+import { PostDetailComponent } from './post-detail/post-detail.component';
 
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { ApiService } from './service/api.service';
+import { FooService } from './service/foo.service';
+import { AuthService } from './service/auth.service';
+import { UserService } from './service/user.service';
+import { ConfigService } from './service/config.service';
+import { PostService } from './service/post.service';
 
-import {ApiService} from './service/api.service';
-import {FooService} from './service/foo.service';
-import {AuthService} from './service/auth.service';
-import {UserService} from './service/user.service';
-import {ConfigService} from './service/config.service';
-
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TokenInterceptor } from './interceptor/TokenInterceptor';
-import { AngularMaterialModule } from './angular-material/angular-material.module';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -30,7 +34,9 @@ import { AngularMaterialModule } from './angular-material/angular-material.modul
     HeaderComponent,
     LoginComponent,
     SignUpComponent,
-   
+    CreatePostComponent,
+    PostsListComponent,
+    PostDetailComponent
   ],
   imports: [
     BrowserModule,
@@ -41,7 +47,7 @@ import { AngularMaterialModule } from './angular-material/angular-material.modul
     FormsModule,
     ReactiveFormsModule
   ],
-  providers: [ 
+  providers: [
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
@@ -52,8 +58,9 @@ import { AngularMaterialModule } from './angular-material/angular-material.modul
     ApiService,
     UserService,
     ConfigService,
+    PostService
   ],
-  bootstrap: [AppComponent],
-  schemas: [NO_ERRORS_SCHEMA]
+  bootstrap: [AppComponent]
 })
 export class AppModule { }
+

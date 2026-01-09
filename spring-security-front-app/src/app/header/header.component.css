@@ -3,34 +3,52 @@
     z-index: 10;
     color: rgb(93, 117, 196);
   }
-  
+
   .app-navbar {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
   }
-  
+
   .app-navbar span {
     text-transform: uppercase !important;
   }
-  
+
+  .left {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
   .right {
     margin-left: auto;
     float: right;
   }
-  
+
+  .right button {
+    margin-left: 10px;
+  }
+
+  .right button mat-icon {
+    margin-right: 4px;
+  }
+
   .app-angular-logo {
     margin: 0 4px 3px 0;
     height: 26px;
   }
-  
+
   .greeting-hamburger {
     display: none;
   }
 mat-button{
-   margin-left: 30px; 
+   margin-left: 30px;
   }
 
-  
-  
-  
+
+

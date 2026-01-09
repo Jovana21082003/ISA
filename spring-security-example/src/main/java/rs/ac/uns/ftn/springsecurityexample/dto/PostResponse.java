@@ -1,0 +1,116 @@
+package rs.ac.uns.ftn.springsecurityexample.dto;
+
+import rs.ac.uns.ftn.springsecurityexample.model.Post;
+import java.time.LocalDateTime;
+import java.util.Set;
+
+public class PostResponse {
+
+    private Long id;
+    private String title;
+    private String description;
+    private Set<String> tags;
+    private LocalDateTime createdAt;
+    private String location;
+    private Long userId;
+    private String username;
+    private Long videoSize;
+    private Long thumbnailSize;
+
+    public PostResponse() {
+    }
+
+    public PostResponse(Post post) {
+        this.id = post.getId();
+        this.title = post.getTitle();
+        this.description = post.getDescription();
+        this.tags = post.getTags();
+        this.createdAt = post.getCreatedAt();
+        this.location = post.getLocation();
+        this.userId = post.getUser().getId();
+        this.username = post.getUser().getUsername();
+        this.videoSize = post.getVideoSize();
+        this.thumbnailSize = post.getThumbnailSize();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Set<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(Set<String> tags) {
+        this.tags = tags;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public Long getVideoSize() {
+        return videoSize;
+    }
+
+    public void setVideoSize(Long videoSize) {
+        this.videoSize = videoSize;
+    }
+
+    public Long getThumbnailSize() {
+        return thumbnailSize;
+    }
+
+    public void setThumbnailSize(Long thumbnailSize) {
+        this.thumbnailSize = thumbnailSize;
+    }
+}
+

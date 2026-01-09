@@ -1,0 +1,66 @@
+<div class="posts-list-container">
+  <div class="header-section">
+    <h1>Posts</h1>
+    <button mat-raised-button color="primary" (click)="createPost()">
+      <mat-icon>add</mat-icon>
+      Create Post
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <mat-error>{{errorMessage}}</mat-error>
+  </div>
+
+  <div class="posts-grid" *ngIf="!isLoading && posts.length > 0">
+    <mat-card *ngFor="let post of posts" class="post-card" (click)="viewPost(post.id)">
+      <img mat-card-image [src]="getThumbnailUrl(post.id)" [alt]="post.title" class="post-thumbnail">
+
+      <mat-card-header>
+        <mat-card-title>{{post.title}}</mat-card-title>
+        <mat-card-subtitle>by {{post.username}}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="description">{{post.description}}</p>
+
+        <div class="tags" *ngIf="post.tags && post.tags.length > 0">
+          <mat-chip-set>
+            <mat-chip *ngFor="let tag of post.tags" class="tag-chip">
+              {{tag}}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+
+        <div class="post-info">
+          <div class="info-item">
+            <mat-icon>schedule</mat-icon>
+            <span>{{formatDate(post.createdAt)}}</span>
+          </div>
+
+          <div class="info-item" *ngIf="post.location">
+            <mat-icon>location_on</mat-icon>
+            <span>{{post.location}}</span>
+          </div>
+
+          <div class="info-item">
+            <mat-icon>video_library</mat-icon>
+            <span>{{formatFileSize(post.videoSize)}}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!isLoading && posts.length === 0" class="no-posts">
+    <mat-icon>video_library</mat-icon>
+    <p>No posts available</p>
+    <button mat-raised-button color="primary" (click)="createPost()">
+      Create Your First Post
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,82 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { PostService } from '../service/post.service';
+import { Post } from '../model/post.model';
+
+@Component({
+  selector: 'app-posts-list',
+  templateUrl: './posts-list.component.html',
+  styleUrls: ['./posts-list.component.css']
+})
+export class PostsListComponent implements OnInit {
+
+  posts: Post[] = [];
+  isLoading = true;
+  errorMessage: string | null = null;
+  thumbnailUrls: Map<number, SafeUrl> = new Map();
+
+  constructor(
+    private postService: PostService,
+    private router: Router,
+    private sanitizer: DomSanitizer
+  ) { }
+
+  ngOnInit(): void {
+    this.loadPosts();
+  }
+
+  loadPosts(): void {
+    this.isLoading = true;
+    this.postService.getAllPosts().subscribe({
+      next: (posts) => {
+        this.posts = posts;
+        this.isLoading = false;
+        this.loadThumbnails();
+      },
+      error: (error) => {
+        this.errorMessage = 'Failed to load posts';
+        this.isLoading = false;
+        console.error('Error loading posts:', error);
+      }
+    });
+  }
+
+  loadThumbnails(): void {
+    this.posts.forEach(post => {
+      this.postService.getThumbnail(post.id).subscribe({
+        next: (blob) => {
+          const objectURL = URL.createObjectURL(blob);
+          this.thumbnailUrls.set(post.id, this.sanitizer.bypassSecurityTrustUrl(objectURL));
+        },
+        error: (error) => {
+          console.error('Error loading thumbnail:', error);
+        }
+      });
+    });
+  }
+
+  getThumbnailUrl(postId: number): SafeUrl | undefined {
+    return this.thumbnailUrls.get(postId);
+  }
+
+  viewPost(postId: number): void {
+    this.router.navigate(['/post', postId]);
+  }
+
+  createPost(): void {
+    this.router.navigate(['/create-post']);
+  }
+
+  formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+  }
+
+  formatFileSize(bytes: number): string {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+}
+

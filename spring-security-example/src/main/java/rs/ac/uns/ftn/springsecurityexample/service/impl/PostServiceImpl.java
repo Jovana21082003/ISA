@@ -1,0 +1,211 @@
+package rs.ac.uns.ftn.springsecurityexample.service.impl;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import rs.ac.uns.ftn.springsecurityexample.dto.PostRequest;
+import rs.ac.uns.ftn.springsecurityexample.dto.PostResponse;
+import rs.ac.uns.ftn.springsecurityexample.exception.FileStorageException;
+import rs.ac.uns.ftn.springsecurityexample.exception.FileUploadException;
+import rs.ac.uns.ftn.springsecurityexample.model.Post;
+import rs.ac.uns.ftn.springsecurityexample.model.User;
+import rs.ac.uns.ftn.springsecurityexample.repository.PostRepository;
+import rs.ac.uns.ftn.springsecurityexample.service.PostService;
+import rs.ac.uns.ftn.springsecurityexample.service.UserService;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.*;
+import java.util.stream.Collectors;
+
+@Service
+public class PostServiceImpl implements PostService {
+
+    private static final long MAX_VIDEO_SIZE = 200 * 1024 * 1024;
+    private static final int UPLOAD_TIMEOUT_SECONDS = 120;
+
+    @Autowired
+    private PostRepository postRepository;
+
+    @Autowired
+    private UserService userService;
+
+    private final Path fileStorageLocation;
+    private final ExecutorService executorService;
+
+    public PostServiceImpl() {
+        this.fileStorageLocation = Paths.get("uploads").toAbsolutePath().normalize();
+        try {
+            Files.createDirectories(this.fileStorageLocation);
+            Files.createDirectories(this.fileStorageLocation.resolve("videos"));
+            Files.createDirectories(this.fileStorageLocation.resolve("thumbnails"));
+        } catch (Exception ex) {
+            throw new FileStorageException("Could not create upload directory", ex);
+        }
+        this.executorService = Executors.newFixedThreadPool(10);
+    }
+
+    @Override
+    @Transactional(timeout = 120)
+    public PostResponse createPost(PostRequest request, MultipartFile thumbnail, MultipartFile video, String username) {
+
+        if (video == null || video.isEmpty()) {
+            throw new FileUploadException("Video file is required");
+        }
+
+        if (thumbnail == null || thumbnail.isEmpty()) {
+            throw new FileUploadException("Thumbnail file is required");
+        }
+
+        if (video.getSize() > MAX_VIDEO_SIZE) {
+            throw new FileUploadException("Video size exceeds maximum limit of 200MB");
+        }
+
+        if (video.getContentType() == null || !"video/mp4".equals(video.getContentType())) {
+            throw new FileUploadException("Only MP4 video format is allowed");
+        }
+
+        User user = userService.findByUsername(username);
+        if (user == null) {
+            throw new IllegalArgumentException("User not found");
+        }
+
+        Post post = new Post();
+        post.setTitle(request.getTitle());
+        post.setDescription(request.getDescription());
+        post.setTags(request.getTags());
+        post.setLocation(request.getLocation());
+        post.setUser(user);
+        post.setCreatedAt(LocalDateTime.now());
+        post.setVideoSize(video.getSize());
+        post.setThumbnailSize(thumbnail.getSize());
+
+        String videoFileName = null;
+        String thumbnailFileName = null;
+
+        try {
+            Future<String> thumbnailUploadFuture = executorService.submit(() -> storeFile(thumbnail, "thumbnails"));
+
+            Future<String> videoUploadFuture = executorService.submit(() -> storeFile(video, "videos"));
+
+            thumbnailFileName = thumbnailUploadFuture.get(UPLOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            videoFileName = videoUploadFuture.get(UPLOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+            post.setThumbnailPath(thumbnailFileName);
+            post.setVideoPath(videoFileName);
+
+            Post savedPost = postRepository.save(post);
+            return new PostResponse(savedPost);
+
+        } catch (TimeoutException e) {
+            if (thumbnailFileName != null) {
+                deleteFile(thumbnailFileName, "thumbnails");
+            }
+            if (videoFileName != null) {
+                deleteFile(videoFileName, "videos");
+            }
+            throw new FileUploadException("Upload timeout exceeded. Operation rolled back.");
+        } catch (InterruptedException | ExecutionException e) {
+            if (thumbnailFileName != null) {
+                deleteFile(thumbnailFileName, "thumbnails");
+            }
+            if (videoFileName != null) {
+                deleteFile(videoFileName, "videos");
+            }
+            throw new FileUploadException("Upload failed: " + e.getMessage(), e);
+        } catch (Exception e) {
+            if (thumbnailFileName != null) {
+                deleteFile(thumbnailFileName, "thumbnails");
+            }
+            if (videoFileName != null) {
+                deleteFile(videoFileName, "videos");
+            }
+            throw new FileStorageException("Failed to create post", e);
+        }
+    }
+
+    private String storeFile(MultipartFile file, String subDirectory) {
+        String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+
+        try {
+            if (fileName.contains("..")) {
+                throw new FileStorageException("Invalid file path: " + fileName);
+            }
+
+            Path targetLocation = this.fileStorageLocation.resolve(subDirectory).resolve(fileName);
+            Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
+
+            return fileName;
+        } catch (IOException ex) {
+            throw new FileStorageException("Could not store file " + fileName, ex);
+        }
+    }
+
+    private void deleteFile(String fileName, String subDirectory) {
+        try {
+            Path filePath = this.fileStorageLocation.resolve(subDirectory).resolve(fileName);
+            Files.deleteIfExists(filePath);
+        } catch (IOException ex) {
+            // Ignore deletion errors during rollback
+        }
+    }
+
+    @Override
+    public List<PostResponse> getAllPosts() {
+        return postRepository.findAllByOrderByCreatedAtDesc()
+                .stream()
+                .map(PostResponse::new)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public PostResponse getPostById(Long id) {
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+        return new PostResponse(post);
+    }
+
+    @Override
+    @Cacheable(value = "thumbnails", key = "#postId")
+    public byte[] getThumbnail(Long postId) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        try {
+            Path filePath = this.fileStorageLocation.resolve("thumbnails").resolve(post.getThumbnailPath());
+            return Files.readAllBytes(filePath);
+        } catch (IOException ex) {
+            throw new FileStorageException("Could not read thumbnail file", ex);
+        }
+    }
+
+    @Override
+    public byte[] getVideo(Long postId) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        try {
+            Path filePath = this.fileStorageLocation.resolve("videos").resolve(post.getVideoPath());
+            return Files.readAllBytes(filePath);
+        } catch (IOException ex) {
+            throw new FileStorageException("Could not read video file", ex);
+        }
+    }
+
+    @Override
+    public List<PostResponse> getUserPosts(Long userId) {
+        return postRepository.findByUserIdOrderByCreatedAtDesc(userId)
+                .stream()
+                .map(PostResponse::new)
+                .collect(Collectors.toList());
+    }
+}
+

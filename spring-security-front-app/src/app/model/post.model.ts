@@ -1,0 +1,20 @@
+export interface Post {
+  id: number;
+  title: string;
+  description: string;
+  tags: string[];
+  createdAt: string;
+  location?: string;
+  userId: number;
+  username: string;
+  videoSize: number;
+  thumbnailSize: number;
+}
+
+export interface PostRequest {
+  title: string;
+  description: string;
+  tags?: string[];
+  location?: string;
+}
+
