@@ -27,16 +27,17 @@ export class AuthService {
       'Content-Type': 'application/json'
     });
     // const body = `username=${user.username}&password=${user.password}`;
-    const body = {
-      'username': user.username,
-      'password': user.password
-    };
-    return this.apiService.post(this.config.login_url, JSON.stringify(body), loginHeaders)
-      .pipe(map((res) => {
-        console.log('Login success');
-        this.access_token = res.body.accessToken;
-        localStorage.setItem("jwt", res.body.accessToken)
-      }));
+      const body = {
+    email: user.email,
+    password: user.password
+  };
+
+  return this.apiService.post(this.config.login_url, JSON.stringify(body), loginHeaders)
+    .pipe(map((res: any) => {
+      this.access_token = res.body.accessToken;
+      localStorage.setItem('jwt', res.body.accessToken);
+      return res;
+    }));
   }
 
   signup(user:any) {
@@ -57,12 +58,15 @@ export class AuthService {
     this.router.navigate(['/login']);
   }
 
-  tokenIsPresent() {
-    return this.access_token != undefined && this.access_token != null;
-  }
+ tokenIsPresent() {
+  return !!localStorage.getItem('jwt');
+}
 
-  getToken() {
-    return this.access_token;
-  }
+getToken(): string | null {
+  return localStorage.getItem('jwt');
+}
+
+
+  
 
 }

@@ -21,6 +21,7 @@ import rs.ac.uns.ftn.springsecurityexample.security.auth.RestAuthenticationEntry
 import rs.ac.uns.ftn.springsecurityexample.security.auth.TokenAuthenticationFilter;
 import rs.ac.uns.ftn.springsecurityexample.service.impl.CustomUserDetailsService;
 import rs.ac.uns.ftn.springsecurityexample.util.TokenUtils;
+import rs.ac.uns.ftn.springsecurityexample.ratelimit.LoginRateLimitFilter;
 
 @Configuration
 // Injektovanje bean-a za bezbednost
@@ -88,6 +89,12 @@ public class WebSecurityConfig {
 
 		http.authorizeHttpRequests(auth -> auth
 			.requestMatchers("/auth/**").permitAll()		// /auth/**
+				.requestMatchers(
+						"/swagger-ui.html",
+						"/swagger-ui/**",
+						"/v3/api-docs/**",
+						"/v3/api-docs.yaml"
+				).permitAll()
 			.requestMatchers("/h2-console/**").permitAll()	// /h2-console/** ako se koristi H2 baza)
 			.requestMatchers("/api/foo").permitAll()		// /api/foo
 			// ukoliko ne zelimo da koristimo @PreAuthorize anotacije nad metodama kontrolera, moze se iskoristiti hasRole() metoda da se ogranici
@@ -114,6 +121,8 @@ public class WebSecurityConfig {
 
 		// zbog jednostavnosti primera ne koristimo Anti-CSRF token (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 		http.csrf(csrf -> csrf.disable());
+
+		http.addFilterBefore(new LoginRateLimitFilter(), BasicAuthenticationFilter.class);
 
 		// umetni custom filter TokenAuthenticationFilter kako bi se vrsila provera JWT tokena umesto cistih korisnickog imena i lozinke (koje radi BasicAuthenticationFilter)
 		http.addFilterBefore(new TokenAuthenticationFilter(tokenUtils,  userDetailsService()), BasicAuthenticationFilter.class);

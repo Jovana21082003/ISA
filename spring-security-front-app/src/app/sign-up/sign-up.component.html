@@ -1,40 +1,140 @@
 <mat-card elevation="5" fxFlex class="content">
 
-    <mat-card-title>
-        <h2>{{title}}</h2>
-    </mat-card-title>
+  <mat-card-title>
+    <h2>{{title}}</h2>
+  </mat-card-title>
 
-    <mat-card-content>
-        <p *ngIf="notification" [class]="notification.msgType">{{notification.msgBody}}</p>
-        <form (ngSubmit)="onSubmit()" *ngIf="!submitted" [formGroup]="form">
-            <mat-form-field>
-                <label>Username: </label>
-                <input formControlName="username" matInput required>
-            </mat-form-field>
-            <mat-form-field>
-                <label>Password: </label>
-                <input formControlName="password" matInput required type="password">
-            </mat-form-field>
-            <mat-form-field>
-                <label>First Name: </label>
-                <input formControlName="firstname" matInput>
-            </mat-form-field>
-            <mat-form-field>
-                <label>Last Name: </label>
-                <input formControlName="lastname" matInput>
-            </mat-form-field>
-            <mat-form-field>
-                <label>Email: </label>
-                <input formControlName="email" matInput>
-            </mat-form-field>
-            <button [disabled]="!form.valid" color="primary" mat-raised-button type="submit">Sign up</button>
-            <br>
-            <button color="primary" mat-raised-button routerLink="/" >Go Back</button>
-        </form>
-        <br>
-        <mat-spinner *ngIf="submitted" mode="indeterminate"></mat-spinner>
-        <br>
-        <hr>
-    </mat-card-content>
-    
+  <mat-card-content>
+    <p *ngIf="notification" [class]="notification.msgType" style="white-space: pre-line;">
+      {{notification.msgBody}}
+    </p>
+
+    <form (ngSubmit)="onSubmit()" *ngIf="!submitted" [formGroup]="form">
+
+      <!-- Username -->
+      <mat-form-field>
+        <label>Username: </label>
+        <input formControlName="username" matInput required>
+
+        <mat-error *ngIf="username?.touched && username?.hasError('required')">
+          Username is required.
+        </mat-error>
+        <mat-error *ngIf="username?.touched && username?.hasError('minlength')">
+          Username must be at least 3 characters.
+        </mat-error>
+        <mat-error *ngIf="username?.touched && username?.hasError('maxlength')">
+          Username is too long.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field>
+        <label>Password: </label>
+        <input formControlName="password" matInput required type="password">
+
+        <mat-error *ngIf="password?.touched && password?.hasError('required')">
+          Password is required.
+        </mat-error>
+        <mat-error *ngIf="password?.touched && password?.hasError('minlength')">
+          Password must be at least 8 characters.
+        </mat-error>
+        <mat-error *ngIf="password?.touched && password?.hasError('maxlength')">
+          Password is too long.
+        </mat-error>
+<mat-error *ngIf="password?.touched && password?.hasError('pattern')">
+  Password does not satisfy the norms.
+</mat-error>
+
+      </mat-form-field>
+
+      <!-- Confirm Password -->
+      <mat-form-field>
+        <label>Confirm Password: </label>
+        <input formControlName="confirmPassword" matInput required type="password">
+
+        <mat-error *ngIf="confirmPassword?.touched && confirmPassword?.hasError('required')">
+          Confirm password is required.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password mismatch (form-level) -->
+      <div *ngIf="form?.touched && form?.errors?.['passwordsMismatch']" style="margin-top: -6px; margin-bottom: 12px;">
+        <small style="color: #f44336;">Passwords do not match.</small>
+      </div>
+
+      <!-- Address -->
+      <mat-form-field>
+        <label>Address: </label>
+        <input formControlName="address" matInput required>
+
+        <mat-error *ngIf="address?.touched && address?.hasError('required')">
+          Address is required.
+        </mat-error>
+        <mat-error *ngIf="address?.touched && address?.hasError('maxlength')">
+          Address is too long.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- First Name -->
+      <mat-form-field>
+        <label>First Name: </label>
+        <input formControlName="firstname" matInput required>
+
+        <mat-error *ngIf="firstname?.touched && firstname?.hasError('required')">
+          First name is required.
+        </mat-error>
+        <mat-error *ngIf="firstname?.touched && firstname?.hasError('maxlength')">
+          First name is too long.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Last Name -->
+      <mat-form-field>
+        <label>Last Name: </label>
+        <input formControlName="lastname" matInput required>
+
+        <mat-error *ngIf="lastname?.touched && lastname?.hasError('required')">
+          Last name is required.
+        </mat-error>
+        <mat-error *ngIf="lastname?.touched && lastname?.hasError('maxlength')">
+          Last name is too long.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field>
+        <label>Email: </label>
+        <input formControlName="email" matInput required>
+
+        <mat-error *ngIf="email?.touched && email?.hasError('required')">
+          Email is required.
+        </mat-error>
+        <mat-error *ngIf="email?.touched && email?.hasError('email')">
+          Email format is not valid.
+        </mat-error>
+        <mat-error *ngIf="email?.touched && email?.hasError('maxlength')">
+          Email is too long.
+        </mat-error>
+      </mat-form-field>
+
+      <button [disabled]="form.invalid" color="primary" mat-raised-button type="submit">
+        Sign up
+      </button>
+
+      <br>
+
+      <button color="primary" mat-raised-button routerLink="/">
+        Go Back
+      </button>
+
+    </form>
+
+    <br>
+
+    <mat-spinner *ngIf="submitted" mode="indeterminate"></mat-spinner>
+
+    <br>
+    <hr>
+  </mat-card-content>
+
 </mat-card>
