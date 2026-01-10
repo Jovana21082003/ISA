@@ -58,6 +58,50 @@
           </mat-chip>
         </mat-chip-set>
       </div>
+
+      <!-- komentari -->
+      <div class="comments-section">
+        <h3>Comments</h3>
+
+        <mat-card class="add-comment-card">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Add a comment</mat-label>
+            <textarea
+              matInput
+              rows="3"
+              [formControl]="commentControl">
+            </textarea>
+            <mat-error *ngIf="commentControl.invalid">
+              Comment is required (max 1000 chars)
+            </mat-error>
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="addComment()"
+            [disabled]="commentControl.invalid">
+            Post Comment
+          </button>
+        </mat-card>
+
+        <mat-card class="comment-card" *ngFor="let comment of comments">
+          <div class="comment-header">
+            <strong>{{ comment.username }}</strong>
+            <span>{{ formatDate(comment.createdAt) }}</span>
+          </div>
+          <p>{{ comment.text }}</p>
+        </mat-card>
+
+        <button
+          *ngIf="hasMoreComments"
+          mat-stroked-button
+          class="load-more"
+          (click)="loadMoreComments()">
+          Load more
+        </button>
+      </div>
+
     </mat-card-content>
   </mat-card>
 </div>
