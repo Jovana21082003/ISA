@@ -3,6 +3,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { PostService } from '../service/post.service';
 import { Post } from '../model/post.model';
+import { CommentService } from '../service/comment.service';
+import { Comment } from '../model/comment.model';
+import { FormControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-post-detail',
@@ -16,10 +19,22 @@ export class PostDetailComponent implements OnInit {
   errorMessage: string | null = null;
   videoUrl: SafeUrl | null = null;
 
+  comments: Comment[] = [];
+  commentsPage = 0;
+  commentsSize = 5;
+  hasMoreComments = true;
+
+  commentControl = new FormControl('', [
+    Validators.required,
+    Validators.maxLength(1000)
+  ]);
+
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private postService: PostService,
+    private commentService: CommentService,
     private sanitizer: DomSanitizer
   ) { }
 
@@ -37,6 +52,7 @@ export class PostDetailComponent implements OnInit {
         this.post = post;
         this.isLoading = false;
         this.loadVideo(id);
+        this.loadComments(id);
       },
       error: (error) => {
         this.errorMessage = 'Failed to load post';
@@ -75,6 +91,36 @@ export class PostDetailComponent implements OnInit {
     if (bytes < 1024) return bytes + ' B';
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  loadComments(postId: number): void {
+    this.commentService.getComments(postId, this.commentsPage, this.commentsSize)
+      .subscribe(response => {
+        this.comments = response.content;
+        this.hasMoreComments = !response.last;
+      });
+  }
+
+  loadMoreComments(): void {
+    if (!this.post) return;
+
+    this.commentsPage++;
+    this.commentService.getComments(this.post.id, this.commentsPage, this.commentsSize)
+      .subscribe(response => {
+        this.comments = [...this.comments, ...response.content];
+        this.hasMoreComments = !response.last;
+      });
+  }
+
+  addComment(): void {
+    if (!this.post || this.commentControl.invalid) return;
+
+    this.commentService.addComment(this.post.id, this.commentControl.value!)
+      .subscribe(() => {
+        this.commentControl.reset();
+        this.commentsPage = 0;
+        this.loadComments(this.post!.id);
+      });
   }
 }
 
