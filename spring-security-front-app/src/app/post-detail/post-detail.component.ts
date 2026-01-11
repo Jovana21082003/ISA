@@ -151,6 +151,26 @@ export class PostDetailComponent implements OnInit {
           console.error('Add comment failed:', err);
           if (err.status === 401 || err.status === 403) {
             this.showLoginRequired('Login to leave comments on posts');
+            } else if (err.status === 429) {
+            this.snackBar.open(
+              'You reached the limit for commenting',
+              'Close',
+              {
+                duration: 5000,
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
+              }
+            );
+          } else {
+            this.snackBar.open(
+              'Error while commenting',
+              'Close',
+              {
+                duration: 5000,
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
+              }
+            );
           }
         }
       });

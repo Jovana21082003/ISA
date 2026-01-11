@@ -12,13 +12,6 @@
     <mat-spinner></mat-spinner>
   </div>
 
-  <div *ngIf="errorMessage" class="error-message">
-    <p>{{ errorMessage }}</p>
-    <button mat-raised-button color="primary" (click)="loadPosts()">
-      Pokušaj ponovo
-    </button>
-  </div>
-
   <div *ngIf="! isLoading && ! errorMessage" class="posts-grid">
     <mat-card *ngFor="let post of posts" class="post-card" (click)="viewPost(post.id)">
       <img *ngIf="getThumbnailUrl(post.id)" 

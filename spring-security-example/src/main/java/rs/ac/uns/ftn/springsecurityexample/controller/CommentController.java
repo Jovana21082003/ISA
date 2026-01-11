@@ -1,5 +1,7 @@
 package rs.ac.uns.ftn.springsecurityexample.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import rs.ac.uns.ftn.springsecurityexample.service.CommentService;
 import rs.ac.uns.ftn.springsecurityexample.dto.CommentDto;
 import org.springframework.data.domain.*;
@@ -29,10 +31,19 @@ public class CommentController {
     //samo prijavljeni korisnici mogu da ostave komentare
     @PostMapping
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    public CommentDto addComment(@PathVariable Long postId,
-                                 @RequestBody Map<String, String> body,
-                                 Principal principal) {
-        return commentService.addComment(postId, body.get("text"), principal.getName());
+    public ResponseEntity<? > addComment(@PathVariable Long postId,
+                                         @RequestBody Map<String, String> body,
+                                         Principal principal) {
+
+        // provera limita za komentarisanje
+        if (commentService.hasReachedCommentLimit(principal.getName())) {
+            return ResponseEntity
+                    .status(HttpStatus.TOO_MANY_REQUESTS)
+                    . body(Map.of("error", "You have reached the comment limit (60 per hour)"));
+        }
+
+        CommentDto comment = commentService.addComment(postId, body. get("text"), principal.getName());
+        return ResponseEntity.ok(comment);
     }
 }
 

@@ -16,6 +16,9 @@ import rs.ac.uns.ftn.springsecurityexample.repository.PostRepository;
 import rs.ac.uns.ftn.springsecurityexample.repository.UserRepository;
 import rs.ac.uns.ftn.springsecurityexample.service.CommentService;
 
+
+import java.time.LocalDateTime;
+
 @Service
 public class CommentServiceImpl implements CommentService {
 
@@ -74,4 +77,17 @@ public class CommentServiceImpl implements CommentService {
                 saved.getUser().getUsername()
         );
     }
+
+    public boolean hasReachedCommentLimit(String username) {
+        User user = userRepository. findByUsername(username);
+        if (user == null) {
+            return false;
+        }
+
+        LocalDateTime oneHourAgo = LocalDateTime.now().minusHours(1);
+        long recentCommentsCount = commentRepository.countByUserAndCreatedAtAfter(user, oneHourAgo);
+
+        return recentCommentsCount >= 60;
+    }
+
 }
