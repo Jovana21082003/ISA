@@ -13,5 +13,8 @@ public interface PostService {
     byte[] getThumbnail(Long postId);
     byte[] getVideo(Long postId);
     List<PostResponse> getUserPosts(Long userId);
+    void likePost(Long postId, String username);
+    void unlikePost(Long postId, String username);
+    PostResponse getPostById(Long id, String username);
 }
 

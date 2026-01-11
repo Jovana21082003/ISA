@@ -24,6 +24,10 @@ public class UserRequest {
 	@NotBlank(message = "Confirm password is required.")
 	private String confirmPassword;
 
+
+	@NotBlank(message = "Address is required.")
+	private String address;
+
 	@NotBlank(message = "First name is required.")
 	@Size(min = 2, max = 30, message = "First name must be between 2 and 30 characters.")
 	private String firstname;
@@ -94,6 +98,14 @@ public class UserRequest {
 
 	public void setEmail(String email) {
 		this.email = email;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
 	}
 
 }

@@ -2,6 +2,7 @@ package rs.ac.uns.ftn.springsecurityexample.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -10,10 +11,12 @@ import rs.ac.uns.ftn.springsecurityexample.dto.PostResponse;
 import rs.ac.uns.ftn.springsecurityexample.exception.FileStorageException;
 import rs.ac.uns.ftn.springsecurityexample.exception.FileUploadException;
 import rs.ac.uns.ftn.springsecurityexample.model.Post;
+import rs.ac.uns.ftn.springsecurityexample.model.PostLike;
 import rs.ac.uns.ftn.springsecurityexample.model.User;
 import rs.ac.uns.ftn.springsecurityexample.repository.PostRepository;
 import rs.ac.uns.ftn.springsecurityexample.service.PostService;
 import rs.ac.uns.ftn.springsecurityexample.service.UserService;
+import rs.ac.uns.ftn.springsecurityexample.repository.PostLikeRepository;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -34,6 +37,10 @@ public class PostServiceImpl implements PostService {
 
     @Autowired
     private PostRepository postRepository;
+
+    @Autowired
+    private PostLikeRepository postLikeRepository;
+
 
     @Autowired
     private UserService userService;
@@ -167,11 +174,33 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    public PostResponse getPostById(Long id, String username) {
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        User user = userService.findByUsername(username);
+        if (user == null) {
+            throw new IllegalArgumentException("User not found");
+        }
+
+        long likeCount = postLikeRepository.countByPostId(id);
+        boolean likedByMe = postLikeRepository.existsByPostIdAndUserId(id, user.getId());
+
+        PostResponse response = new PostResponse(post);
+        response.setLikeCount(likeCount);
+        response.setLikedByMe(likedByMe);
+
+        return response;
+    }
+
+    @Override
     public PostResponse getPostById(Long id) {
         Post post = postRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
         return new PostResponse(post);
     }
+
+
 
     @Override
     @Cacheable(value = "thumbnails", key = "#postId")
@@ -207,5 +236,41 @@ public class PostServiceImpl implements PostService {
                 .map(PostResponse::new)
                 .collect(Collectors.toList());
     }
+
+
+    @Override
+    @Transactional
+    public void likePost(Long postId, String username) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        User user = userService.findByUsername(username);
+        if (user == null) {
+            throw new IllegalArgumentException("User not found");
+        }
+
+        // idempotentno
+        if (postLikeRepository.existsByPostIdAndUserId(postId, user.getId())) {
+            return;
+        }
+
+        try {
+            postLikeRepository.save(new PostLike(post, user));
+        } catch (DataIntegrityViolationException ex) {
+
+        }
+    }
+
+    @Override
+    @Transactional
+    public void unlikePost(Long postId, String username) {
+        User user = userService.findByUsername(username);
+        if (user == null) {
+            throw new IllegalArgumentException("User not found");
+        }
+
+        postLikeRepository.deleteByPostIdAndUserId(postId, user.getId());
+    }
+
 }
 

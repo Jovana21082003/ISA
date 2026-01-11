@@ -93,6 +93,22 @@
           <p>{{ comment.text }}</p>
         </mat-card>
 
+        <div class="meta-item like-item">
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="toggleLike()"
+    [disabled]="isLikeLoading"
+    [class.liked]="post?.likedByMe">
+
+    <mat-icon>{{ post?.likedByMe ? 'thumb_up' : 'thumb_up_off_alt' }}</mat-icon>
+    <span>{{ post?.likedByMe ? 'Liked' : 'Like' }}</span>
+  </button>
+
+  <span class="like-count">{{ post?.likeCount ?? 0 }}</span>
+</div>
+
+
         <button
           *ngIf="hasMoreComments"
           mat-stroked-button

@@ -23,6 +23,9 @@ export class PostDetailComponent implements OnInit {
   commentsPage = 0;
   commentsSize = 5;
   hasMoreComments = true;
+  isLikeLoading = false;
+
+
 
   commentControl = new FormControl('', [
     Validators.required,
@@ -82,10 +85,17 @@ export class PostDetailComponent implements OnInit {
     this.router.navigate(['/posts']);
   }
 
-  formatDate(dateString: string): string {
-    const date = new Date(dateString);
+ formatDate(dateValue: any): string {
+  if (Array.isArray(dateValue)) {
+    const [y, mo, d, h = 0, mi = 0, s = 0] = dateValue;
+    const date = new Date(y, (mo ?? 1) - 1, d ?? 1, h, mi, s);
     return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
   }
+
+  const date = new Date(dateValue);
+  return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+}
+
 
   formatFileSize(bytes: number): string {
     if (bytes < 1024) return bytes + ' B';
@@ -122,5 +132,41 @@ export class PostDetailComponent implements OnInit {
         this.loadComments(this.post!.id);
       });
   }
+toggleLike(): void {
+  if (!this.post || this.isLikeLoading) return;
+
+  const postId = this.post.id;
+  this.isLikeLoading = true;
+
+  if (this.post.likedByMe) {
+    this.postService.unlikePost(postId).subscribe({
+      next: () => {
+        this.post!.likedByMe = false;
+        this.post!.likeCount = Math.max(0, (this.post!.likeCount ?? 0) - 1);
+        this.isLikeLoading = false;
+      },
+      error: (err) => {
+        console.error('Unlike failed', err);
+        this.isLikeLoading = false;
+      }
+    });
+  } else {
+    this.postService.likePost(postId).subscribe({
+      next: () => {
+        this.post!.likedByMe = true;
+        this.post!.likeCount = (this.post!.likeCount ?? 0) + 1;
+        this.isLikeLoading = false;
+      },
+      error: (err) => {
+        console.error('Like failed', err);
+        this.isLikeLoading = false;
+      }
+    });
+  }
+}
+
+
+
+
 }
 

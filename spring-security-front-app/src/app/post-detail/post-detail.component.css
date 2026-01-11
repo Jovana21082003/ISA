@@ -115,5 +115,25 @@ mat-card-title {
   .video-player {
     max-height: 400px;
   }
+
+  .like-item {
+  gap: 0.75rem;
+}
+
+.like-count {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.like-item button mat-icon {
+  margin-right: 0.25rem;
+}
+
+.like-item button.liked,
+.like-item button.liked:hover {
+  /* samo malo naglasi stanje; bez boja ako nećeš */
+  border-width: 2px;
+}
+
 }
 
