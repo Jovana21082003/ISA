@@ -29,8 +29,8 @@ public class CommentController {
     }
 
     //samo prijavljeni korisnici mogu da ostave komentare
+    @PreAuthorize("isAuthenticated()")
     @PostMapping
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<? > addComment(@PathVariable Long postId,
                                          @RequestBody Map<String, String> body,
                                          Principal principal) {

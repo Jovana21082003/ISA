@@ -9,10 +9,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import rs.ac.uns.ftn.springsecurityexample.dto.UserRequest;
-import rs.ac.uns.ftn.springsecurityexample.model.Role;
 import rs.ac.uns.ftn.springsecurityexample.model.User;
 import rs.ac.uns.ftn.springsecurityexample.repository.UserRepository;
-import rs.ac.uns.ftn.springsecurityexample.service.RoleService;
 import rs.ac.uns.ftn.springsecurityexample.service.UserService;
 
 @Service
@@ -23,9 +21,6 @@ public class UserServiceImpl implements UserService {
 
 	@Autowired
 	private PasswordEncoder passwordEncoder;
-
-	@Autowired
-	private RoleService roleService;
 
 	@Override
 	public User findByUsername(String username) throws UsernameNotFoundException {
@@ -57,9 +52,6 @@ public class UserServiceImpl implements UserService {
 		u.setEnabled(false);
 		u.setEmail(userRequest.getEmail());
 		u.setAddress(userRequest.getAddress());
-		// u primeru se registruju samo obicni korisnici i u skladu sa tim im se i dodeljuje samo rola USER
-		List<Role> roles = roleService.findByName("ROLE_USER");
-		u.setRoles(roles);
 		
 		return this.userRepository.save(u);
 	}

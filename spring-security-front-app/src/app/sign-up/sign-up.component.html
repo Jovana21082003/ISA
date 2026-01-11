@@ -80,12 +80,16 @@
         <label>First Name: </label>
         <input formControlName="firstname" matInput required>
 
-        <mat-error *ngIf="firstname?.touched && firstname?.hasError('required')">
-          First name is required.
-        </mat-error>
-        <mat-error *ngIf="firstname?.touched && firstname?.hasError('maxlength')">
-          First name is too long.
-        </mat-error>
+          <mat-error *ngIf="(firstname?.dirty || firstname?.touched) && firstname?.hasError('required')">
+         First name is required.
+          </mat-error>
+          <mat-error *ngIf="(firstname?.dirty || firstname?.touched) && firstname?.hasError('minlength')">
+          First name must be between 2 and 30 characters.
+         </mat-error>
+         <mat-error *ngIf="(firstname?.dirty || firstname?.touched) && firstname?.hasError('maxlength')">
+          First name must be between 2 and 30 characters.
+          </mat-error> 
+        
       </mat-form-field>
 
       <!-- Last Name -->
@@ -93,12 +97,16 @@
         <label>Last Name: </label>
         <input formControlName="lastname" matInput required>
 
-        <mat-error *ngIf="lastname?.touched && lastname?.hasError('required')">
-          Last name is required.
-        </mat-error>
-        <mat-error *ngIf="lastname?.touched && lastname?.hasError('maxlength')">
-          Last name is too long.
-        </mat-error>
+        <mat-error *ngIf="(lastname?.dirty || lastname?.touched) && lastname?.hasError('required')">
+        Last name is required.
+       </mat-error>
+        <mat-error *ngIf="(lastname?.dirty || lastname?.touched) && lastname?.hasError('minlength')">
+         Last name must be between 2 and 30 characters.
+         </mat-error>
+         <mat-error *ngIf="(lastname?.dirty || lastname?.touched) && lastname?.hasError('maxlength')">
+        Last name must be between 2 and 30 characters.
+          </mat-error>
+
       </mat-form-field>
 
       <!-- Email -->
