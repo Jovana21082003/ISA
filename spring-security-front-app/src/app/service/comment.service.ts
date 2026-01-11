@@ -20,7 +20,7 @@ export class CommentService {
 
   getComments(postId: number, page = 0, size = 5): Observable<any> {
     return this.http.get<any>(
-      `${this.API_URL}/${postId}/comments?page=${page}&size=${size}`
+      `${this.API_URL}/${postId}/comments?page=${page}`
     );
   }
 
