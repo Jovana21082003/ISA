@@ -15,17 +15,16 @@ import java.util.concurrent.TimeUnit;
 
 public class LoginRateLimitFilter extends OncePerRequestFilter {
 
-    private static final int CAPACITY = 5;                  // max tokena
-    private static final double REFILL_TOKENS_PER_SEC = 5.0 / 60.0; // 5 tokena u minuti
+    private static final int CAPACITY = 5;
+    private static final double REFILL_TOKENS_PER_SEC = 5.0 / 60.0;
 
     private final Cache<String, Bucket> buckets = Caffeine.newBuilder()
-            .expireAfterAccess(Duration.ofMinutes(15))      // ne drži state večno
-            .maximumSize(200_000)                           // zaštita od memory blow-up
+            .expireAfterAccess(Duration.ofMinutes(15))
+            .maximumSize(200_000)
             .build();
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        // Ograničavamo samo login endpoint (prilagodi ako ti je druga ruta)
         return !("POST".equalsIgnoreCase(request.getMethod())
                 && request.getRequestURI() != null
                 && request.getRequestURI().startsWith("/auth/login"));

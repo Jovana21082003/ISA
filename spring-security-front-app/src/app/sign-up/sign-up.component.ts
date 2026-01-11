@@ -67,8 +67,9 @@ export class SignUpComponent implements OnInit {
 
   confirmPassword: ['', [Validators.required]],
 
-  firstname: ['', [Validators.required, Validators.maxLength(64)]],
-  lastname: ['', [Validators.required, Validators.maxLength(64)]],
+  firstname: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(30)]],
+  lastname:  ['', [Validators.required, Validators.minLength(2), Validators.maxLength(30)]],
+
   address: ['', [Validators.required, Validators.maxLength(128)]],
 }, { validators: this.passwordsMatchValidator });
 

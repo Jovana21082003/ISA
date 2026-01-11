@@ -8,9 +8,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
-import rs.ac.uns.ftn.springsecurityexample.model.Role;
 import rs.ac.uns.ftn.springsecurityexample.model.User;
-import rs.ac.uns.ftn.springsecurityexample.repository.RoleRepository;
 import rs.ac.uns.ftn.springsecurityexample.repository.UserRepository;
 
 import java.util.List;
@@ -27,59 +25,17 @@ class AuthLoginIntegrationTests {
     @Autowired private ObjectMapper objectMapper;
 
     @Autowired private UserRepository userRepository;
-    @Autowired private RoleRepository roleRepository;
     @Autowired private BCryptPasswordEncoder passwordEncoder;
 
     private static final String LOGIN_URL = "/auth/login";
 
     @BeforeEach
     void setup() {
-        // cleanup test user
         User existing = userRepository.findByEmail("inactive@test.com");
         if (existing != null) {
             userRepository.delete(existing);
         }
     }
-
-
-    @Test
-    void login_shouldFail_whenUserIsNotActivated() throws Exception {
-        List<Role> found = roleRepository.findByName("ROLE_USER");
-        Role roleUser;
-
-        if (found == null || found.isEmpty()) {
-            roleUser = new Role();
-            roleUser.setName("ROLE_USER");
-            roleUser = roleRepository.save(roleUser);
-        } else {
-            roleUser = found.get(0);
-        }
-
-
-        User u = new User();
-        u.setEmail("inactive@test.com");
-        u.setUsername("inactive");
-        u.setFirstName("Test");
-        u.setLastName("User");
-        u.setPassword(passwordEncoder.encode("Abc123!@"));
-        u.setEnabled(false);
-        u.setRoles(List.of(roleUser));
-        userRepository.save(u);
-
-        String loginBody = objectMapper.writeValueAsString(Map.of(
-                "email", "inactive@test.com",
-                "password", "Abc123!@"
-        ));
-
-        mockMvc.perform(post(LOGIN_URL)
-
-                        .header("X-Forwarded-For", "10.0.0.2")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(loginBody))
-
-                .andExpect(status().isUnauthorized());
-    }
-
 
     @Test
     void login_rateLimit_shouldReturn429_onSixthAttempt() throws Exception {

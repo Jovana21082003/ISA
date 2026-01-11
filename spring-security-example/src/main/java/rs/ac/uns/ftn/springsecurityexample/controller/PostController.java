@@ -27,7 +27,7 @@ public class PostController {
     private ObjectMapper objectMapper;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<PostResponse> createPost(
             @RequestParam("title") String title,
             @RequestParam("description") String description,
@@ -55,15 +55,13 @@ public class PostController {
     }
 
     @GetMapping
-   // @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    // mogu da pristupe i ne autentifikovani korisnici
+    // mogu da pristupe i neautentifikovani korisnici
     public ResponseEntity<List<PostResponse>> getAllPosts() {
         List<PostResponse> posts = postService.getAllPosts();
         return ResponseEntity.ok(posts);
     }
 
     @GetMapping("/{id}")
-  //  @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<PostResponse> getPostById(@PathVariable Long id, Principal principal) {
         try {
             String username = (principal != null) ? principal.getName() : null;
@@ -75,7 +73,6 @@ public class PostController {
     }
 
     @GetMapping("/{id}/thumbnail")
-    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<byte[]> getThumbnail(@PathVariable Long id) {
         try {
             byte[] thumbnail = postService.getThumbnail(id);
@@ -88,7 +85,6 @@ public class PostController {
     }
 
     @GetMapping("/{id}/video")
-    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<byte[]> getVideo(@PathVariable Long id) {
         try {
             byte[] video = postService.getVideo(id);
@@ -101,21 +97,20 @@ public class PostController {
     }
 
     @GetMapping("/user/{userId}")
-   // @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<PostResponse>> getUserPosts(@PathVariable Long userId) {
         List<PostResponse> posts = postService.getUserPosts(userId);
         return ResponseEntity.ok(posts);
     }
 
     @PostMapping("/{id}/likes")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Void> likePost(@PathVariable Long id, Principal principal) {
         postService.likePost(id, principal.getName());
         return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}/likes")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Void> unlikePost(@PathVariable Long id, Principal principal) {
         postService.unlikePost(id, principal.getName());
         return ResponseEntity.ok().build();
