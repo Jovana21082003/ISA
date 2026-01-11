@@ -19,13 +19,13 @@ public class CommentController {
     public CommentController(CommentService commentService) {
         this.commentService = commentService;
     }
+    private static final int COMMENT_PAGE_SIZE = 6;
 
     //svi mogu da citaju komentare
     @GetMapping
     public Page<CommentDto> getComments(@PathVariable Long postId,
-                                        @RequestParam(defaultValue = "0") int page,
-                                        @RequestParam(defaultValue = "5") int size) {
-        return commentService.getComments(postId, page, size);
+                                        @RequestParam(defaultValue = "0") int page) {
+        return commentService.getComments(postId, page, COMMENT_PAGE_SIZE);
     }
 
     //samo prijavljeni korisnici mogu da ostave komentare
