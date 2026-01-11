@@ -15,95 +15,76 @@ export class PostService {
     private http: HttpClient,
     private configService: ConfigService
   ) {
-    this.API_URL = this.configService.getApiUrl() + '/api/posts';
+    this.API_URL = this. configService.getApiUrl() + '/api/posts';
   }
 
   createPost(postData: PostRequest, thumbnail: File, video: File): Observable<Post> {
     const formData = new FormData();
     formData.append('title', postData.title);
-    formData.append('description', postData.description);
+    formData.append('description', postData. description);
 
     if (postData.tags && postData.tags.length > 0) {
       formData.append('tags', JSON.stringify(postData.tags));
     }
 
-    if (postData.location) {
-      formData.append('location', postData.location);
+    if (postData. location) {
+      formData.append('location', postData. location);
     }
 
-    formData.append('thumbnail', thumbnail);
+    formData. append('thumbnail', thumbnail);
     formData.append('video', video);
 
-    const token = localStorage.getItem('accessToken');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    })
-
-    return this.http.post<Post>(this.API_URL, formData, { headers });
+    return this.http.post<Post>(this. API_URL, formData, { 
+      headers: this.getAuthHeaders() 
+    });
   }
 
   getAllPosts(): Observable<Post[]> {
-    const token = localStorage.getItem('accessToken');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.get<Post[]>(this.API_URL, { headers });
+    return this.http.get<Post[]>(this.API_URL);
   }
 
   getPostById(id: number): Observable<Post> {
-    const token = localStorage.getItem('accessToken');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.get<Post>(`${this.API_URL}/${id}`, { headers });
+    const token = localStorage.getItem('jwt');
+    if (token) {
+      return this. http.get<Post>(`${this.API_URL}/${id}`, { 
+        headers: this.getAuthHeaders() 
+      });
+    }
+    return this.http.get<Post>(`${this.API_URL}/${id}`);
   }
 
   getThumbnail(id: number): Observable<Blob> {
-    const token = localStorage.getItem('accessToken');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
     return this.http.get(`${this.API_URL}/${id}/thumbnail`, {
-      headers,
       responseType: 'blob'
     });
   }
 
   getVideo(id: number): Observable<Blob> {
-    const token = localStorage.getItem('accessToken');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
     return this.http.get(`${this.API_URL}/${id}/video`, {
-      headers,
-      responseType: 'blob'
+      responseType:  'blob'
     });
   }
 
   getUserPosts(userId: number): Observable<Post[]> {
-    const token = localStorage.getItem('accessToken');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.get<Post[]>(`${this.API_URL}/user/${userId}`, { headers });
+    return this.http.get<Post[]>(`${this.API_URL}/user/${userId}`);
   }
 
-likePost(postId: number): Observable<void> {
-  const token = localStorage.getItem('accessToken');
-  const headers = new HttpHeaders({
-    'Authorization': `Bearer ${token}`
-  });
-  return this.http.post<void>(`${this.API_URL}/${postId}/likes`, {}, { headers });
+  likePost(postId: number): Observable<void> {
+    return this.http.post<void>(`${this.API_URL}/${postId}/likes`, {}, { 
+      headers:  this.getAuthHeaders() 
+    });
+  }
+
+  unlikePost(postId: number): Observable<void> {
+    return this.http.delete<void>(`${this.API_URL}/${postId}/likes`, { 
+      headers: this.getAuthHeaders() 
+    });
+  }
+
+  private getAuthHeaders(): HttpHeaders {
+    const token = localStorage. getItem('jwt');
+    return new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+  }
 }
-
-unlikePost(postId: number): Observable<void> {
-  const token = localStorage.getItem('accessToken');
-  const headers = new HttpHeaders({
-    'Authorization': `Bearer ${token}`
-  });
-  return this.http.delete<void>(`${this.API_URL}/${postId}/likes`, { headers });
-}
-
-
-}
-

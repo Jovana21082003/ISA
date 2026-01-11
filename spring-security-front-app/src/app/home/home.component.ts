@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import {FooService} from '../service/foo.service';
-import {UserService} from '../service/user.service';
-import {ConfigService} from '../service/config.service';
+import { Router } from '@angular/router';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { PostService } from '../service/post.service';
+import { AuthService } from '../service/auth.service';
+import { Post } from '../model/post.model';
 
 @Component({
   selector: 'app-home',
@@ -10,62 +12,84 @@ import {ConfigService} from '../service/config.service';
 })
 export class HomeComponent implements OnInit {
 
-  fooResponse = {};
-  whoamIResponse = {};
-  allUserResponse = {};
+  posts: Post[] = [];
+  isLoading = true;
+  errorMessage: string | null = null;
+  thumbnailUrls: Map<number, SafeUrl> = new Map();
 
   constructor(
-    private config: ConfigService,
-    private fooService: FooService,
-    private userService: UserService
-  ) {
+    private postService: PostService,
+    private router: Router,
+    private sanitizer: DomSanitizer,
+    public authService: AuthService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadPosts();
   }
 
-  ngOnInit() {
-  }
-
-  makeRequest(path:any) {
-    if (this.config.foo_url.endsWith(path)) {
-      this.fooService.getFoo()
-        .subscribe(res => {
-          this.forgeResonseObj(this.fooResponse, res, path);
-        }, err => {
-          this.forgeResonseObj(this.fooResponse, err, path);
-        });
-    } else if (this.config.whoami_url.endsWith(path)) {
-      this.userService.getMyInfo()
-        .subscribe(res => {
-          this.forgeResonseObj(this.whoamIResponse, res, path);
-        }, err => {
-          this.forgeResonseObj(this.whoamIResponse, err, path);
-        });
-    } else {
-      this.userService.getAll()
-        .subscribe(res => {
-          this.forgeResonseObj(this.allUserResponse, res, path);
-        }, err => {
-          this.forgeResonseObj(this.allUserResponse, err, path);
-        });
-    }
-  }
-
-  forgeResonseObj(obj:any, res:any, path:any) {
-    obj['path'] = path;
-    obj['method'] = 'GET';
-    if (res.ok === false) {
-      // err
-      obj['status'] = res.status;
-      try {
-        obj['body'] = JSON.stringify(JSON.parse(res._body), null, 2);
-      } catch (err) {
-        console.log(res);
-        obj['body'] = res.error.message;
+  loadPosts(): void {
+    this.isLoading = true;
+    this.postService.getAllPosts().subscribe({
+      next: (posts) => {
+        this.posts = posts;
+        this. isLoading = false;
+        this.loadThumbnails();
+      },
+      error: (error) => {
+        this. errorMessage = 'Failed to load posts';
+        this.isLoading = false;
+        console.error('Error loading posts:', error);
       }
-    } else {
-      // 200
-      obj['status'] = 200;
-      obj['body'] = JSON.stringify(res, null, 2);
-    }
+    });
   }
 
+  loadThumbnails(): void {
+    this.posts.forEach(post => {
+      this.postService.getThumbnail(post.id).subscribe({
+        next: (blob) => {
+          const objectURL = URL.createObjectURL(blob);
+          this.thumbnailUrls.set(post.id, this.sanitizer.bypassSecurityTrustUrl(objectURL));
+        },
+        error: (error) => {
+          console. error('Error loading thumbnail:', error);
+        }
+      });
+    });
+  }
+
+  getThumbnailUrl(postId: number): SafeUrl | undefined {
+    return this.thumbnailUrls.get(postId);
+  }
+
+  viewPost(postId: number): void {
+    this. router.navigate(['/post', postId]);
+  }
+
+  createPost(): void {
+    this.router.navigate(['/create-post']);
+  }
+
+  goToLogin(): void {
+    this. router.navigate(['/login']);
+  }
+
+  goToSignup(): void {
+    this.router.navigate(['/signup']);
+  }
+
+  formatDate(dateValue: any): string {
+    if (Array.isArray(dateValue)) {
+      const [y, mo, d, h = 0, mi = 0, s = 0] = dateValue;
+      const date = new Date(y, (mo ??  1) - 1, d ??  1, h, mi, s);
+      return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+    }
+    return '';
+  }
+
+  formatFileSize(bytes: number): string {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
 }

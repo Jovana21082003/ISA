@@ -14,10 +14,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
 
 import rs.ac.uns.ftn.springsecurityexample.model.User;
 import rs.ac.uns.ftn.springsecurityexample.service.UserService;
-
+import rs.ac.uns.ftn.springsecurityexample.dto.UserPublicDto;
 
 // Primer kontrolera cijim metodama mogu pristupiti samo autorizovani korisnici
 @RestController
@@ -60,4 +61,14 @@ public class UserController {
         fooObj.put("foo", "bar");
         return fooObj;
     }
+
+	// profile mogu da pregledaju svi korisnici
+	@GetMapping("/user/{userId}/public")
+	public ResponseEntity<UserPublicDto> getPublicProfile(@PathVariable Long userId) {
+		User user = userService.findById(userId);
+		if (user == null) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok(new UserPublicDto(user));
+	}
 }

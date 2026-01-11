@@ -2,6 +2,8 @@ import {Injectable} from '@angular/core';
 import {ApiService} from './api.service';
 import {ConfigService} from './config.service';
 import {map} from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +14,8 @@ export class UserService {
 
   constructor(
     private apiService: ApiService,
-    private config: ConfigService
+    private config: ConfigService,
+    private http: HttpClient
   ) {
   }
 
@@ -29,4 +32,9 @@ export class UserService {
 
   }
 
+  getPublicProfile(userId: number): Observable<any> {
+    const url = `${this.config.getApiUrl()}/api/user/${userId}/public`;
+    console.log('Fetching profile from:', url);  // DEBUG
+    return this.http.get(url);
+  }
 }

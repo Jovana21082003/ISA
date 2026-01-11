@@ -175,20 +175,26 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostResponse getPostById(Long id, String username) {
-        Post post = postRepository.findById(id)
+        Post post = postRepository. findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
-        User user = userService.findByUsername(username);
-        if (user == null) {
-            throw new IllegalArgumentException("User not found");
-        }
-
-        long likeCount = postLikeRepository.countByPostId(id);
-        boolean likedByMe = postLikeRepository.existsByPostIdAndUserId(id, user.getId());
-
         PostResponse response = new PostResponse(post);
+        long likeCount = postLikeRepository.countByPostId(id);
         response.setLikeCount(likeCount);
-        response.setLikedByMe(likedByMe);
+
+        // ako je korisnik ulogovan, proveri da li je lajkovao post
+        if (username != null) {
+            User user = userService.findByUsername(username);
+            if (user != null) {
+                boolean likedByMe = postLikeRepository.existsByPostIdAndUserId(id, user.getId());
+                response.setLikedByMe(likedByMe);
+            } else {
+                response.setLikedByMe(false);
+            }
+        } else {
+            // neautentifikovani korisnik ne moye da lajkuje
+            response.setLikedByMe(false);
+        }
 
         return response;
     }
@@ -199,8 +205,6 @@ public class PostServiceImpl implements PostService {
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
         return new PostResponse(post);
     }
-
-
 
     @Override
     @Cacheable(value = "thumbnails", key = "#postId")

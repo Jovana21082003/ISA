@@ -60,13 +60,13 @@ export class AuthService {
 
  tokenIsPresent() {
   return !!localStorage.getItem('jwt');
-}
+  }
 
-getToken(): string | null {
-  return localStorage.getItem('jwt');
-}
+  getToken(): string | null {
+    return localStorage.getItem('jwt');
+  }
 
-
-  
-
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('jwt');
+  }
 }
