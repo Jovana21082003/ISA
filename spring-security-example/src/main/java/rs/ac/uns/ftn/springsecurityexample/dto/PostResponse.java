@@ -17,6 +17,9 @@ public class PostResponse {
     private Long videoSize;
     private Long thumbnailSize;
 
+    private Long likeCount;
+    private boolean likedByMe;
+
     public PostResponse() {
     }
 
@@ -31,6 +34,9 @@ public class PostResponse {
         this.username = post.getUser().getUsername();
         this.videoSize = post.getVideoSize();
         this.thumbnailSize = post.getThumbnailSize();
+
+        this.likeCount = 0L;
+        this.likedByMe = false;
     }
 
     public Long getId() {
@@ -112,5 +118,12 @@ public class PostResponse {
     public void setThumbnailSize(Long thumbnailSize) {
         this.thumbnailSize = thumbnailSize;
     }
+
+    public Long getLikeCount() { return likeCount; }
+    public void setLikeCount(Long likeCount) { this.likeCount = likeCount; }
+
+    public boolean isLikedByMe() { return likedByMe; }
+    public void setLikedByMe(boolean likedByMe) { this.likedByMe = likedByMe; }
+
 }
 

@@ -9,6 +9,8 @@ export interface Post {
   username: string;
   videoSize: number;
   thumbnailSize: number;
+  likeCount: number;
+  likedByMe: boolean;
 }
 
 export interface PostRequest {

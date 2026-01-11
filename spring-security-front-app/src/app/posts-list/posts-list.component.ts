@@ -68,10 +68,17 @@ export class PostsListComponent implements OnInit {
     this.router.navigate(['/create-post']);
   }
 
-  formatDate(dateString: string): string {
-    const date = new Date(dateString);
+formatDate(dateValue: any): string {
+  if (Array.isArray(dateValue)) {
+    const [y, mo, d, h = 0, mi = 0, s = 0] = dateValue;
+    const date = new Date(y, (mo ?? 1) - 1, d ?? 1, h, mi, s);
     return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
   }
+
+  return '';
+}
+
+
 
   formatFileSize(bytes: number): string {
     if (bytes < 1024) return bytes + ' B';

@@ -51,7 +51,7 @@ export class LoginComponent implements OnInit {
         this.notification = params as DisplayMessage;
       });
     // get return url from route parameters or default to '/'
-    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/posts';
     this.form = this.formBuilder.group({
     email: ['', Validators.compose([Validators.required, Validators.email, Validators.maxLength(254)])],
     password: ['', Validators.compose([Validators.required, Validators.minLength(8), Validators.maxLength(64)])],

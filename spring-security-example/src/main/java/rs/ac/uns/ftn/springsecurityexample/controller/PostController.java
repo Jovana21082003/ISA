@@ -63,14 +63,15 @@ public class PostController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    public ResponseEntity<PostResponse> getPostById(@PathVariable Long id) {
+    public ResponseEntity<PostResponse> getPostById(@PathVariable Long id, Principal principal) {
         try {
-            PostResponse post = postService.getPostById(id);
+            PostResponse post = postService.getPostById(id, principal.getName());
             return ResponseEntity.ok(post);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         }
     }
+
 
     @GetMapping("/{id}/thumbnail")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
@@ -104,5 +105,20 @@ public class PostController {
         List<PostResponse> posts = postService.getUserPosts(userId);
         return ResponseEntity.ok(posts);
     }
+
+    @PostMapping("/{id}/likes")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<Void> likePost(@PathVariable Long id, Principal principal) {
+        postService.likePost(id, principal.getName());
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{id}/likes")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<Void> unlikePost(@PathVariable Long id, Principal principal) {
+        postService.unlikePost(id, principal.getName());
+        return ResponseEntity.ok().build();
+    }
+
 }
 

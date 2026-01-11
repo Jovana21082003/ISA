@@ -37,7 +37,7 @@ export class PostService {
     const token = localStorage.getItem('accessToken');
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
-    });
+    })
 
     return this.http.post<Post>(this.API_URL, formData, { headers });
   }
@@ -87,5 +87,23 @@ export class PostService {
     });
     return this.http.get<Post[]>(`${this.API_URL}/user/${userId}`, { headers });
   }
+
+likePost(postId: number): Observable<void> {
+  const token = localStorage.getItem('accessToken');
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${token}`
+  });
+  return this.http.post<void>(`${this.API_URL}/${postId}/likes`, {}, { headers });
+}
+
+unlikePost(postId: number): Observable<void> {
+  const token = localStorage.getItem('accessToken');
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${token}`
+  });
+  return this.http.delete<void>(`${this.API_URL}/${postId}/likes`, { headers });
+}
+
+
 }
 

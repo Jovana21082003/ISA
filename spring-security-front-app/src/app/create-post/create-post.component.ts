@@ -117,11 +117,19 @@ export class CreatePostComponent implements OnInit {
           this.isUploading = false;
           this.router.navigate(['/posts']);
         },
-        error: (error) => {
-          this.isUploading = false;
-          this.errorMessage = 'Failed to create post. Please try again.';
-          console.error('Error creating post:', error);
-        }
+error: (err) => {
+  this.isUploading = false;
+
+  console.log('STATUS:', err.status);
+  console.log('ERROR BODY:', err.error);
+  console.log('MESSAGE:', err.message);
+
+  this.errorMessage =
+    err?.error?.message ||
+    (typeof err?.error === 'string' ? err.error : null) ||
+    `Failed to create post (${err.status}).`;
+}
+
       });
   }
 
