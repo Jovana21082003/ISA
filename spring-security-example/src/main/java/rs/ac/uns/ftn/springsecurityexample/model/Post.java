@@ -45,9 +45,13 @@ public class Post {
     @Column(nullable = false)
     private Long thumbnailSize;
 
+    @Column(nullable = false)
+    private Long viewCount = 0L;
+
     public Post() {
         this.createdAt = LocalDateTime.now();
         this.tags = new HashSet<>();
+        this.viewCount = 0L;
     }
 
     public Long getId() {
@@ -136,6 +140,14 @@ public class Post {
 
     public void setThumbnailSize(Long thumbnailSize) {
         this.thumbnailSize = thumbnailSize;
+    }
+
+    public Long getViewCount() {
+        return viewCount;
+    }
+
+    public void setViewCount(Long viewCount) {
+        this.viewCount = viewCount;
     }
 }
 

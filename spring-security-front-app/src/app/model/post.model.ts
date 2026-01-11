@@ -9,6 +9,7 @@ export interface Post {
   username: string;
   videoSize: number;
   thumbnailSize: number;
+  viewCount: number;
   likeCount: number;
   likedByMe: boolean;
 }

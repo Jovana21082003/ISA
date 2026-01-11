@@ -276,5 +276,16 @@ public class PostServiceImpl implements PostService {
         postLikeRepository.deleteByPostIdAndUserId(postId, user.getId());
     }
 
+    @Override
+    @Transactional
+    public void incrementViewCount(Long postId) {
+        // Use pessimistic locking to ensure thread-safe increment
+        Post post = postRepository.findByIdWithLock(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        post.setViewCount(post.getViewCount() + 1);
+        postRepository.save(post);
+    }
+
 }
 

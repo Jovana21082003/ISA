@@ -45,6 +45,7 @@ export class PostDetailComponent implements OnInit {
   ngOnInit(): void {
     const postId = Number(this.route. snapshot.paramMap. get('id'));
     if (postId) {
+      this.incrementViewCount(postId);
       this.loadPost(postId);
       this.loadComments(postId);
     }
@@ -211,6 +212,17 @@ export class PostDetailComponent implements OnInit {
 
     snackBarRef.onAction().subscribe(() => {
       this.router.navigate(['/login']);
+    });
+  }
+
+  incrementViewCount(postId: number): void {
+    this.postService.incrementViewCount(postId).subscribe({
+      next: () => {
+        // View count incremented successfully
+      },
+      error: (error) => {
+        console.error('Error incrementing view count:', error);
+      }
     });
   }
 

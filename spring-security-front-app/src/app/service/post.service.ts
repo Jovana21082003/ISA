@@ -34,8 +34,8 @@ export class PostService {
     formData. append('thumbnail', thumbnail);
     formData.append('video', video);
 
-    return this.http.post<Post>(this. API_URL, formData, { 
-      headers: this.getAuthHeaders() 
+    return this.http.post<Post>(this. API_URL, formData, {
+      headers: this.getAuthHeaders()
     });
   }
 
@@ -46,8 +46,8 @@ export class PostService {
   getPostById(id: number): Observable<Post> {
     const token = localStorage.getItem('jwt');
     if (token) {
-      return this. http.get<Post>(`${this.API_URL}/${id}`, { 
-        headers: this.getAuthHeaders() 
+      return this. http.get<Post>(`${this.API_URL}/${id}`, {
+        headers: this.getAuthHeaders()
       });
     }
     return this.http.get<Post>(`${this.API_URL}/${id}`);
@@ -70,15 +70,19 @@ export class PostService {
   }
 
   likePost(postId: number): Observable<void> {
-    return this.http.post<void>(`${this.API_URL}/${postId}/likes`, {}, { 
-      headers:  this.getAuthHeaders() 
+    return this.http.post<void>(`${this.API_URL}/${postId}/likes`, {}, {
+      headers:  this.getAuthHeaders()
     });
   }
 
   unlikePost(postId: number): Observable<void> {
-    return this.http.delete<void>(`${this.API_URL}/${postId}/likes`, { 
-      headers: this.getAuthHeaders() 
+    return this.http.delete<void>(`${this.API_URL}/${postId}/likes`, {
+      headers: this.getAuthHeaders()
     });
+  }
+
+  incrementViewCount(postId: number): Observable<void> {
+    return this.http.post<void>(`${this.API_URL}/${postId}/views`, {});
   }
 
   private getAuthHeaders(): HttpHeaders {

@@ -109,6 +109,7 @@ public class WebSecurityConfig {
 			.requestMatchers(HttpMethod.GET, "/api/posts/{id}/video").permitAll()
 			.requestMatchers(HttpMethod.GET, "/api/posts/user/{userId}").permitAll()
 			.requestMatchers(HttpMethod.GET, "/api/posts/{postId}/comments").permitAll()
+			.requestMatchers(HttpMethod.POST, "/api/posts/{id}/views").permitAll()
 			.requestMatchers(HttpMethod.GET, "/api/user/*/public").permitAll()
 
 				// Ovim smo dozvolili pristup statickim resursima aplikacije

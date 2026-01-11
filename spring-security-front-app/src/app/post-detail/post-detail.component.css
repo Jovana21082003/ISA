@@ -90,6 +90,50 @@ mat-card-title {
   white-space: pre-wrap;
 }
 
+.stats-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.stat-item mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.like-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.like-count {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.like-item button mat-icon {
+  margin-right: 0.25rem;
+}
+
+.like-item button.liked,
+.like-item button.liked:hover {
+  border-width: 2px;
+}
+
 .tags-section {
   margin-bottom: 1rem;
 }
@@ -107,7 +151,8 @@ mat-card-title {
     font-size: 22px;
   }
 
-  .post-meta {
+  .post-meta,
+  .stats-section {
     flex-direction: column;
     gap: 1rem;
   }
@@ -115,25 +160,6 @@ mat-card-title {
   .video-player {
     max-height: 400px;
   }
-
-  .like-item {
-  gap: 0.75rem;
-}
-
-.like-count {
-  font-weight: 500;
-  color: rgba(0, 0, 0, 0.87);
-}
-
-.like-item button mat-icon {
-  margin-right: 0.25rem;
-}
-
-.like-item button.liked,
-.like-item button.liked:hover {
-  /* samo malo naglasi stanje; bez boja ako nećeš */
-  border-width: 2px;
-}
 
 }
 

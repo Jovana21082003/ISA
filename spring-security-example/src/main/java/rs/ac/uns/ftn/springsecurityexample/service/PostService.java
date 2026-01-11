@@ -16,5 +16,6 @@ public interface PostService {
     void likePost(Long postId, String username);
     void unlikePost(Long postId, String username);
     PostResponse getPostById(Long id, String username);
+    void incrementViewCount(Long postId);
 }
 

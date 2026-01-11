@@ -121,5 +121,15 @@ public class PostController {
         return ResponseEntity.ok().build();
     }
 
+    @PostMapping("/{id}/views")
+    public ResponseEntity<Void> incrementViewCount(@PathVariable Long id) {
+        try {
+            postService.incrementViewCount(id);
+            return ResponseEntity.ok().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
 }
 

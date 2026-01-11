@@ -1,7 +1,7 @@
 <div class="posts-list-container">
   <div class="header-section">
     <h1>Posts</h1>
-    
+
     <div class="header-actions">
       <ng-container *ngIf="!authService.isLoggedIn()">
       </ng-container>
@@ -21,8 +21,8 @@
 
   <div *ngIf="! isLoading && ! errorMessage" class="posts-grid">
     <mat-card *ngFor="let post of posts" class="post-card" (click)="viewPost(post.id)">
-      <img *ngIf="getThumbnailUrl(post.id)" 
-           [src]="getThumbnailUrl(post.id)" 
+      <img *ngIf="getThumbnailUrl(post.id)"
+           [src]="getThumbnailUrl(post.id)"
            class="post-thumbnail"
            alt="Post thumbnail">
 
@@ -51,10 +51,14 @@
             <mat-icon>movie</mat-icon>
             <span>{{ formatFileSize(post.videoSize) }}</span>
           </div>
+          <div class="info-item">
+            <mat-icon>visibility</mat-icon>
+            <span>{{ post.viewCount }} views</span>
+          </div>
         </div>
       </mat-card-content>
     </mat-card>
   </div>
 
- 
+
 </div>
