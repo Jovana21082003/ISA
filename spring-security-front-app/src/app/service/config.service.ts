@@ -42,5 +42,4 @@ export class ConfigService {
   getApiUrl(): string {
     return 'http://localhost:8082';
   }
-
 }

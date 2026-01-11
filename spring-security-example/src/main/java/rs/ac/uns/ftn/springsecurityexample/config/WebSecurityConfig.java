@@ -102,7 +102,16 @@ public class WebSecurityConfig {
 			// samo korisnik koji ima rolu 'ADMIN', navodimo na sledeci nacin:
 			// .requestMatchers("/admin").hasRole("ADMIN") ili .requestMatchers("/admin").hasAuthority("ROLE_ADMIN")
 
-			// Ovim smo dozvolili pristup statickim resursima aplikacije
+			// Dozvola da svi vide objave
+			.requestMatchers(HttpMethod.GET, "/api/posts").permitAll()
+			.requestMatchers(HttpMethod.GET, "/api/posts/{id}").permitAll()
+			.requestMatchers(HttpMethod.GET, "/api/posts/{id}/thumbnail").permitAll()
+			.requestMatchers(HttpMethod.GET, "/api/posts/{id}/video").permitAll()
+			.requestMatchers(HttpMethod.GET, "/api/posts/user/{userId}").permitAll()
+			.requestMatchers(HttpMethod.GET, "/api/posts/{postId}/comments").permitAll()
+			.requestMatchers(HttpMethod.GET, "/api/user/*/public").permitAll()
+
+				// Ovim smo dozvolili pristup statickim resursima aplikacije
 			.requestMatchers(
 				"/favicon.ico",
 				"/webjars/**",

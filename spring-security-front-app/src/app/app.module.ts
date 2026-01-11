@@ -25,6 +25,8 @@ import { ConfigService } from './service/config.service';
 import { PostService } from './service/post.service';
 
 import { TokenInterceptor } from './interceptor/TokenInterceptor';
+import { UserProfileComponent } from './user-profile/user-profile.component';
+
 
 @NgModule({
   declarations: [
@@ -36,7 +38,8 @@ import { TokenInterceptor } from './interceptor/TokenInterceptor';
     SignUpComponent,
     CreatePostComponent,
     PostsListComponent,
-    PostDetailComponent
+    PostDetailComponent,
+    UserProfileComponent
   ],
   imports: [
     BrowserModule,
@@ -58,7 +61,7 @@ import { TokenInterceptor } from './interceptor/TokenInterceptor';
     ApiService,
     UserService,
     ConfigService,
-    PostService
+    PostService,
   ],
   bootstrap: [AppComponent]
 })

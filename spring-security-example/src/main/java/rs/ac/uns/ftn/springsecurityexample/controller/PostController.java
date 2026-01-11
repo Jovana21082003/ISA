@@ -55,26 +55,27 @@ public class PostController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+   // @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    // mogu da pristupe i ne autentifikovani korisnici
     public ResponseEntity<List<PostResponse>> getAllPosts() {
         List<PostResponse> posts = postService.getAllPosts();
         return ResponseEntity.ok(posts);
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+  //  @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<PostResponse> getPostById(@PathVariable Long id, Principal principal) {
         try {
-            PostResponse post = postService.getPostById(id, principal.getName());
+            String username = (principal != null) ? principal.getName() : null;
+            PostResponse post = postService.getPostById(id, username);
             return ResponseEntity.ok(post);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         }
     }
 
-
     @GetMapping("/{id}/thumbnail")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<byte[]> getThumbnail(@PathVariable Long id) {
         try {
             byte[] thumbnail = postService.getThumbnail(id);
@@ -87,7 +88,7 @@ public class PostController {
     }
 
     @GetMapping("/{id}/video")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<byte[]> getVideo(@PathVariable Long id) {
         try {
             byte[] video = postService.getVideo(id);
@@ -100,7 +101,7 @@ public class PostController {
     }
 
     @GetMapping("/user/{userId}")
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+   // @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<PostResponse>> getUserPosts(@PathVariable Long userId) {
         List<PostResponse> posts = postService.getUserPosts(userId);
         return ResponseEntity.ok(posts);

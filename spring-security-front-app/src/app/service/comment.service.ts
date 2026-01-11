@@ -15,7 +15,7 @@ export class CommentService {
     private http: HttpClient,
     private configService: ConfigService
   ) {
-    this.API_URL = this.configService.getApiUrl() + '/api/posts';
+    this.API_URL = this. configService.getApiUrl() + '/api/posts';
   }
 
   getComments(postId: number, page = 0, size = 5): Observable<any> {
@@ -24,8 +24,8 @@ export class CommentService {
     );
   }
 
-  addComment(postId: number, text: string): Observable<Comment> {
-    const token = localStorage.getItem('accessToken');
+  addComment(postId:  number, text: string): Observable<Comment> {
+    const token = localStorage.getItem('jwt');
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });

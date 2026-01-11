@@ -18,6 +18,7 @@ public class CommentController {
         this.commentService = commentService;
     }
 
+    //svi mogu da citaju komentare
     @GetMapping
     public Page<CommentDto> getComments(@PathVariable Long postId,
                                         @RequestParam(defaultValue = "0") int page,
@@ -25,6 +26,7 @@ public class CommentController {
         return commentService.getComments(postId, page, size);
     }
 
+    //samo prijavljeni korisnici mogu da ostave komentare
     @PostMapping
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public CommentDto addComment(@PathVariable Long postId,
