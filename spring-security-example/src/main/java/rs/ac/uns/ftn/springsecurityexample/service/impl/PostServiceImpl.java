@@ -95,6 +95,7 @@ public class PostServiceImpl implements PostService {
         post.setVideoSize(video.getSize());
         post.setThumbnailSize(thumbnail.getSize());
 
+
         String videoFileName = null;
         String thumbnailFileName = null;
 

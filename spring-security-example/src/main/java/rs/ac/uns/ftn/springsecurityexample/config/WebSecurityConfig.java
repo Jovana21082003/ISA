@@ -17,6 +17,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import java.util.List;
+
+
 import rs.ac.uns.ftn.springsecurityexample.security.auth.RestAuthenticationEntryPoint;
 import rs.ac.uns.ftn.springsecurityexample.security.auth.TokenAuthenticationFilter;
 import rs.ac.uns.ftn.springsecurityexample.service.impl.CustomUserDetailsService;
@@ -58,6 +64,18 @@ public class WebSecurityConfig {
  	    return authProvider;
  	}
 
+	@Bean
+	public CorsConfigurationSource corsConfigurationSource() {
+		CorsConfiguration configuration = new CorsConfiguration();
+		configuration.setAllowedOriginPatterns(List.of("*"));  // Use patterns instead of origins
+		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+		configuration.setAllowedHeaders(List.of("*"));
+		configuration.setAllowCredentials(true);
+
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/**", configuration);
+		return source;
+	}
 
 
  	 // Handler za vracanje 401 kada klijent sa neodogovarajucim korisnickim imenom i lozinkom pokusa da pristupi resursu
@@ -111,8 +129,9 @@ public class WebSecurityConfig {
 			.requestMatchers(HttpMethod.GET, "/api/posts/{postId}/comments").permitAll()
 			.requestMatchers(HttpMethod.POST, "/api/posts/{id}/views").permitAll()
 			.requestMatchers(HttpMethod.GET, "/api/user/*/public").permitAll()
-
-				// Ovim smo dozvolili pristup statickim resursima aplikacije
+			// Dozvola za replica endpointe
+			.requestMatchers("/api/replicas/**").permitAll()
+			// Ovim smo dozvolili pristup statickim resursima aplikacije
 			.requestMatchers(
 				"/favicon.ico",
 				"/webjars/**",
@@ -127,7 +146,7 @@ public class WebSecurityConfig {
 		);
 
 		// za development svrhe ukljuci konfiguraciju za CORS iz WebConfig klase
-		http.cors(cors -> cors.configure(http));
+		http.cors(cors -> cors.configurationSource(corsConfigurationSource()));
 
 		// zbog jednostavnosti primera ne koristimo Anti-CSRF token (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 		http.csrf(csrf -> csrf.disable());
