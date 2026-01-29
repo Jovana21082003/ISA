@@ -4,7 +4,13 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import rs.ac.uns.ftn.springsecurityexample.sync.ReplicaSyncProperties;
+
 @SpringBootApplication
+@EnableConfigurationProperties(ReplicaSyncProperties.class)
+@EnableScheduling
 @EnableCaching
 public class SpringSecurityExampleApplication {
 
