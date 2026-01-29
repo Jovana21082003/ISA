@@ -17,4 +17,8 @@ public interface GCounterEntryRepository extends JpaRepository<GCounterEntry, Lo
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select e from GCounterEntry e where e.postId = :postId and e.replicaId = :replicaId")
     Optional<GCounterEntry> findForUpdate(@Param("postId") Long postId, @Param("replicaId") String replicaId);
+
+    @Query("select distinct e.postId from GCounterEntry e")
+    List<Long> findDistinctPostIds();
+
 }
