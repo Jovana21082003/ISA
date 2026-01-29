@@ -4,7 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import rs.ac.uns.ftn.springsecurityexample.service.LocalViewCounterService;
-
+import rs.ac.uns.ftn.springsecurityexample.dto.GCounterMergeRequest;
+import rs.ac.uns.ftn.springsecurityexample.dto.GCounterStateDto;
+import rs.ac.uns.ftn.springsecurityexample.service.GCounterService;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,6 +21,9 @@ public class ReplicaController {
 
     @Autowired
     private LocalViewCounterService localViewCounterService;
+
+    @Autowired
+    private GCounterService gCounterService;
 
     /**
      * Increment the local view count for a video on this replica.
@@ -66,6 +71,53 @@ public class ReplicaController {
             return ResponseEntity.internalServerError().body(errorResponse);
         }
     }
+
+    /**
+     * Increment the G-counter component for this replica.
+     * POST /api/replicas/videos/{id}/gcounter/increment
+     */
+    @PostMapping("/videos/{id}/gcounter/increment")
+    public ResponseEntity<GCounterStateDto> incrementGCounter(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(gCounterService.increment(id));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    /**
+     * Get the current G-counter state on this replica (map + total).
+     * GET /api/replicas/videos/{id}/gcounter
+     */
+    @GetMapping("/videos/{id}/gcounter")
+    public ResponseEntity<GCounterStateDto> getGCounter(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(gCounterService.getState(id));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    /**
+     * Merge an incoming G-counter state into this replica.
+     * POST /api/replicas/videos/{id}/gcounter/merge
+     *
+     * Body example:
+     * {
+     *   "counts": { "replica1": 10, "replica2": 7 }
+     * }
+     */
+    @PostMapping("/videos/{id}/gcounter/merge")
+    public ResponseEntity<GCounterStateDto> mergeGCounter(@PathVariable Long id,
+                                                          @RequestBody GCounterMergeRequest request) {
+        try {
+            Map<String, Long> incoming = (request == null) ? null : request.getCounts();
+            return ResponseEntity.ok(gCounterService.merge(id, incoming));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
 
     /**
      * Get replica information.
