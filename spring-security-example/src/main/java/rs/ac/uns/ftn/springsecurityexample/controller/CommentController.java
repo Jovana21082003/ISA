@@ -55,12 +55,20 @@ public class CommentController {
 
         // If this is a scheduled video in premiere mode, broadcast the comment via WebSocket
         try {
-            if (postService.isInPremiereMode(postId)) {
-                messagingTemplate.convertAndSend("/topic/premiere/" + postId + "/comments", comment);
+            boolean inPremiereMode = postService.isInPremiereMode(postId);
+            System.out.println("Post " + postId + " in premiere mode: " + inPremiereMode);
+
+            if (inPremiereMode) {
+                String topic = "/topic/premiere/" + postId + "/comments";
+                System.out.println("Broadcasting comment to topic: " + topic);
+                System.out.println("Comment data: " + comment);
+                messagingTemplate.convertAndSend(topic, comment);
+                System.out.println("Comment broadcasted successfully");
             }
         } catch (Exception e) {
             // Log error but don't fail the request if WebSocket broadcast fails
             System.err.println("Failed to broadcast comment via WebSocket: " + e.getMessage());
+            e.printStackTrace();
         }
 
         return ResponseEntity.ok(comment);
