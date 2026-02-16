@@ -30,6 +30,15 @@ public class Post {
     @Column(nullable = false)
     private String videoPath;
 
+    @Column
+    private String transcodedVideoPath;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TranscodingStatus transcodingStatus = TranscodingStatus.PENDING;
+
+    public enum TranscodingStatus { PENDING, PROCESSING, DONE, FAILED }
+
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
@@ -158,6 +167,12 @@ public class Post {
     public void setViewCount(Long viewCount) {
         this.viewCount = viewCount;
     }
+
+    public String getTranscodedVideoPath() { return transcodedVideoPath; }
+    public void setTranscodedVideoPath(String transcodedVideoPath) { this.transcodedVideoPath = transcodedVideoPath; }
+
+    public TranscodingStatus getTranscodingStatus() { return transcodingStatus; }
+    public void setTranscodingStatus(TranscodingStatus transcodingStatus) { this.transcodingStatus = transcodingStatus; }
 
     public LocalDateTime getScheduledAt() { return scheduledAt; }
     public void setScheduledAt(LocalDateTime scheduledAt) { this.scheduledAt = scheduledAt; }

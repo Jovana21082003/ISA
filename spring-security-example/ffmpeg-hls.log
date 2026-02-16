@@ -1049,3 +1049,198 @@ frame=  320 fps=0.0 q=-1.0 Lsize=N/A time=00:00:10.60 bitrate=N/A speed=17.5x el
 [libx264 @ 0x12af046a0] i8c dc,h,v,p: 48% 29% 16%  7%
 [libx264 @ 0x12af046a0] Weighted P-Frames: Y:0.0% UV:0.0%
 [libx264 @ 0x12af046a0] kb/s:1215.28
+ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1_3 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/videos/db8a9c47-8c4e-4780-94ec-37b4e32b56c6_video.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:10.67, start: 0.000000, bitrate: 840 kb/s
+  Stream #0:0[0x1](und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 244x212 [SAR 1:1 DAR 61:53], 838 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+[out#0/hls @ 0x600003c58240] Codec AVOption b:a (set bitrate (in bits/s)) has not been used for any stream. The most likely reason is either wrong type (e.g. a video option with no video streams) or that it is a private option of some decoder which was not actually used for any stream.
+Stream mapping:
+  Stream #0:0 -> #0:0 (mpeg4 (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x138e076d0] using SAR=1220/1219
+[libx264 @ 0x138e076d0] using cpu capabilities: ARMv8 NEON DotProd
+[libx264 @ 0x138e076d0] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x138e076d0] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=12 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=60 keyint_min=31 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, hls, to '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/master.m3u8':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264, yuv420p(tv, progressive), 828x720 [SAR 1220:1219 DAR 61:53], q=2-31, 30 fps, 90k tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 libx264
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[hls @ 0x138e069a0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/seg_0000.ts' for writing
+[hls @ 0x138e069a0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/seg_0001.ts' for writing
+[hls @ 0x138e069a0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/seg_0002.ts' for writing
+frame=  181 fps=0.0 q=29.0 size=N/A time=00:00:06.00 bitrate=N/A speed=11.9x elapsed=0:00:00.50    [hls @ 0x138e069a0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/seg_0003.ts' for writing
+[hls @ 0x138e069a0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/seg_0004.ts' for writing
+[hls @ 0x138e069a0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-1/seg_0005.ts' for writing
+[out#0/hls @ 0x600003c58240] video:1583KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  320 fps=0.0 q=-1.0 Lsize=N/A time=00:00:10.60 bitrate=N/A speed=14.3x elapsed=0:00:00.74    
+[libx264 @ 0x138e076d0] frame I:6     Avg QP:18.53  size: 12324
+[libx264 @ 0x138e076d0] frame P:115   Avg QP:21.61  size:  7221
+[libx264 @ 0x138e076d0] frame B:199   Avg QP:23.33  size:  3598
+[libx264 @ 0x138e076d0] consecutive B-frames: 11.6%  9.4% 21.6% 57.5%
+[libx264 @ 0x138e076d0] mb I  I16..4: 54.9% 35.4%  9.7%
+[libx264 @ 0x138e076d0] mb P  I16..4: 27.9% 21.5%  1.3%  P16..4: 13.1%  5.9%  1.5%  0.0%  0.0%    skip:28.8%
+[libx264 @ 0x138e076d0] mb B  I16..4:  5.5%  4.9%  0.1%  B16..8: 19.6%  5.0%  0.2%  direct: 9.5%  skip:55.1%  L0:45.9% L1:48.4% BI: 5.7%
+[libx264 @ 0x138e076d0] 8x8 transform intra:43.0% inter:54.3%
+[libx264 @ 0x138e076d0] coded y,uvDC,uvAC intra: 27.7% 47.1% 14.8% inter: 3.6% 19.6% 0.6%
+[libx264 @ 0x138e076d0] i16 v,h,dc,p: 58% 32%  8%  3%
+[libx264 @ 0x138e076d0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16% 34% 25%  2%  6%  4%  5%  3%  5%
+[libx264 @ 0x138e076d0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21% 30% 14%  3%  9%  6%  7%  5%  6%
+[libx264 @ 0x138e076d0] i8c dc,h,v,p: 48% 29% 16%  7%
+[libx264 @ 0x138e076d0] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x138e076d0] kb/s:1215.28
+ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1_3 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/videos/10bb75cd-a32a-4a84-8dfa-eef38f39e0ec_video.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:10.67, start: 0.000000, bitrate: 840 kb/s
+  Stream #0:0[0x1](und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 244x212 [SAR 1:1 DAR 61:53], 838 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+[out#0/hls @ 0x600002b6c240] Codec AVOption b:a (set bitrate (in bits/s)) has not been used for any stream. The most likely reason is either wrong type (e.g. a video option with no video streams) or that it is a private option of some decoder which was not actually used for any stream.
+Stream mapping:
+  Stream #0:0 -> #0:0 (mpeg4 (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x144e079e0] using SAR=1220/1219
+[libx264 @ 0x144e079e0] using cpu capabilities: ARMv8 NEON DotProd
+[libx264 @ 0x144e079e0] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x144e079e0] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=12 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=60 keyint_min=31 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, hls, to '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/master.m3u8':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264, yuv420p(tv, progressive), 828x720 [SAR 1220:1219 DAR 61:53], q=2-31, 30 fps, 90k tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 libx264
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[hls @ 0x144e06cb0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/seg_0000.ts' for writing
+[hls @ 0x144e06cb0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/seg_0001.ts' for writing
+frame=  178 fps=0.0 q=29.0 size=N/A time=00:00:05.86 bitrate=N/A speed=11.7x elapsed=0:00:00.50    [hls @ 0x144e06cb0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/seg_0002.ts' for writing
+[hls @ 0x144e06cb0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/seg_0003.ts' for writing
+[hls @ 0x144e06cb0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/seg_0004.ts' for writing
+[hls @ 0x144e06cb0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-2/seg_0005.ts' for writing
+[out#0/hls @ 0x600002b6c240] video:1583KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  320 fps=0.0 q=-1.0 Lsize=N/A time=00:00:10.60 bitrate=N/A speed=14.7x elapsed=0:00:00.72    
+[libx264 @ 0x144e079e0] frame I:6     Avg QP:18.53  size: 12324
+[libx264 @ 0x144e079e0] frame P:115   Avg QP:21.61  size:  7221
+[libx264 @ 0x144e079e0] frame B:199   Avg QP:23.33  size:  3598
+[libx264 @ 0x144e079e0] consecutive B-frames: 11.6%  9.4% 21.6% 57.5%
+[libx264 @ 0x144e079e0] mb I  I16..4: 54.9% 35.4%  9.7%
+[libx264 @ 0x144e079e0] mb P  I16..4: 27.9% 21.5%  1.3%  P16..4: 13.1%  5.9%  1.5%  0.0%  0.0%    skip:28.8%
+[libx264 @ 0x144e079e0] mb B  I16..4:  5.5%  4.9%  0.1%  B16..8: 19.6%  5.0%  0.2%  direct: 9.5%  skip:55.1%  L0:45.9% L1:48.4% BI: 5.7%
+[libx264 @ 0x144e079e0] 8x8 transform intra:43.0% inter:54.3%
+[libx264 @ 0x144e079e0] coded y,uvDC,uvAC intra: 27.7% 47.1% 14.8% inter: 3.6% 19.6% 0.6%
+[libx264 @ 0x144e079e0] i16 v,h,dc,p: 58% 32%  8%  3%
+[libx264 @ 0x144e079e0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16% 34% 25%  2%  6%  4%  5%  3%  5%
+[libx264 @ 0x144e079e0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21% 30% 14%  3%  9%  6%  7%  5%  6%
+[libx264 @ 0x144e079e0] i8c dc,h,v,p: 48% 29% 16%  7%
+[libx264 @ 0x144e079e0] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x144e079e0] kb/s:1215.28
+ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1_3 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/videos/d69c0635-35a5-40ec-b73a-81c4db464678_video.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:10.67, start: 0.000000, bitrate: 840 kb/s
+  Stream #0:0[0x1](und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 244x212 [SAR 1:1 DAR 61:53], 838 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+[out#0/hls @ 0x600001090000] Codec AVOption b:a (set bitrate (in bits/s)) has not been used for any stream. The most likely reason is either wrong type (e.g. a video option with no video streams) or that it is a private option of some decoder which was not actually used for any stream.
+Stream mapping:
+  Stream #0:0 -> #0:0 (mpeg4 (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x142705e10] using SAR=1220/1219
+[libx264 @ 0x142705e10] using cpu capabilities: ARMv8 NEON DotProd
+[libx264 @ 0x142705e10] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x142705e10] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=12 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=60 keyint_min=31 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, hls, to '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/master.m3u8':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264, yuv420p(tv, progressive), 828x720 [SAR 1220:1219 DAR 61:53], q=2-31, 30 fps, 90k tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 libx264
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[hls @ 0x1427050e0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/seg_0000.ts' for writing
+[hls @ 0x1427050e0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/seg_0001.ts' for writing
+[hls @ 0x1427050e0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/seg_0002.ts' for writing
+[hls @ 0x1427050e0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/seg_0003.ts' for writing
+frame=  247 fps=0.0 q=29.0 size=N/A time=00:00:08.20 bitrate=N/A speed=16.2x elapsed=0:00:00.50    [hls @ 0x1427050e0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/seg_0004.ts' for writing
+[hls @ 0x1427050e0] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-3/seg_0005.ts' for writing
+[out#0/hls @ 0x600001090000] video:1583KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  320 fps=0.0 q=-1.0 Lsize=N/A time=00:00:10.60 bitrate=N/A speed=17.5x elapsed=0:00:00.60    
+[libx264 @ 0x142705e10] frame I:6     Avg QP:18.53  size: 12324
+[libx264 @ 0x142705e10] frame P:115   Avg QP:21.61  size:  7221
+[libx264 @ 0x142705e10] frame B:199   Avg QP:23.33  size:  3598
+[libx264 @ 0x142705e10] consecutive B-frames: 11.6%  9.4% 21.6% 57.5%
+[libx264 @ 0x142705e10] mb I  I16..4: 54.9% 35.4%  9.7%
+[libx264 @ 0x142705e10] mb P  I16..4: 27.9% 21.5%  1.3%  P16..4: 13.1%  5.9%  1.5%  0.0%  0.0%    skip:28.8%
+[libx264 @ 0x142705e10] mb B  I16..4:  5.5%  4.9%  0.1%  B16..8: 19.6%  5.0%  0.2%  direct: 9.5%  skip:55.1%  L0:45.9% L1:48.4% BI: 5.7%
+[libx264 @ 0x142705e10] 8x8 transform intra:43.0% inter:54.3%
+[libx264 @ 0x142705e10] coded y,uvDC,uvAC intra: 27.7% 47.1% 14.8% inter: 3.6% 19.6% 0.6%
+[libx264 @ 0x142705e10] i16 v,h,dc,p: 58% 32%  8%  3%
+[libx264 @ 0x142705e10] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16% 34% 25%  2%  6%  4%  5%  3%  5%
+[libx264 @ 0x142705e10] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21% 30% 14%  3%  9%  6%  7%  5%  6%
+[libx264 @ 0x142705e10] i8c dc,h,v,p: 48% 29% 16%  7%
+[libx264 @ 0x142705e10] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x142705e10] kb/s:1215.28
