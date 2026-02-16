@@ -11,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 import rs.ac.uns.ftn.springsecurityexample.dto.PostRequest;
 import rs.ac.uns.ftn.springsecurityexample.dto.PostResponse;
 import rs.ac.uns.ftn.springsecurityexample.service.PostService;
-
+import rs.ac.uns.ftn.springsecurityexample.dto.PopularPostResponse;
 import java.security.Principal;
 import java.util.List;
 
@@ -124,6 +124,12 @@ public class PostController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @GetMapping("/popular")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<List<PopularPostResponse>> getPopular() {
+        return ResponseEntity.ok(postService.getPopularFromLastRun());
     }
 
 }
