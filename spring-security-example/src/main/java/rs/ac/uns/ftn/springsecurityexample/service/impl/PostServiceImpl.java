@@ -150,7 +150,6 @@ public class PostServiceImpl implements PostService {
 
             Post savedPost = postRepository.save(post);
 
-            // 1) input mp4 putanja
             String inputMp4Path = this.fileStorageLocation
                     .resolve("videos")
                     .resolve(videoFileName)
@@ -160,29 +159,25 @@ public class PostServiceImpl implements PostService {
             savedPost.setDurationSeconds(durationSec);
             savedPost = postRepository.save(savedPost);
 
-          // 2) output HLS folder (hls/post-<id>/...)
             String hlsOutputDir = this.fileStorageLocation
                     .resolve("hls")
                     .resolve("post-" + savedPost.getId())
                     .toString();
 
-         // ffmpeg -> pravi master.m3u8 + segmente
             try {
                 hlsTranscoder.transcodeToHls720p(inputMp4Path, hlsOutputDir);
             } catch (Exception e) {
-                // rollback fajlova koje si vec snimila
                 deleteFile(thumbnailFileName, "thumbnails");
                 deleteFile(videoFileName, "videos");
                 deleteHlsFolder(savedPost.getId());
                 throw new FileStorageException("Failed to transcode video to HLS", e);
             }
 
-
-            Path absInput = this.fileStorageLocation.resolve("videos").resolve(savedPost.getVideoPath());
+            String relativeInputPath = "videos/" + savedPost.getVideoPath();
 
             TranscodingTask task = new TranscodingTask();
             task.setPostId(savedPost.getId());
-            task.setInputPath(absInput.toString());
+            task.setInputPath(relativeInputPath);
             task.setStatus(TranscodingTask.Status.PENDING);
 
             task = transcodingTaskRepository.save(task);
@@ -192,7 +187,7 @@ public class PostServiceImpl implements PostService {
             postRepository.save(savedPost);
 
             final Long postIdFinal = savedPost.getId();
-            final String inputPathFinal = absInput.toString();
+            final String inputPathFinal = relativeInputPath;
             final Long taskIdFinal = taskId;
 
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -352,8 +347,12 @@ public class PostServiceImpl implements PostService {
 
             if (post.getTranscodingStatus() == Post.TranscodingStatus.DONE
                     && post.getTranscodedVideoPath() != null) {
+
+                System.out.println("USING TRANSCODED: " + post.getTranscodedVideoPath());
                 filePath = this.fileStorageLocation.resolve(post.getTranscodedVideoPath());
             } else {
+
+                System.out.println("USING ORIGINAL: " + post.getVideoPath());
                 filePath = this.fileStorageLocation.resolve("videos").resolve(post.getVideoPath());
             }
 
