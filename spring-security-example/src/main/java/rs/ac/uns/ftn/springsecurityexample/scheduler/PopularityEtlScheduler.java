@@ -14,7 +14,7 @@ public class PopularityEtlScheduler {
     }
 
     // svaki dan u 04:00
-    @Scheduled(cron = "0 * * * * *")
+    @Scheduled(cron = "0 0 4 * * *")
     public void runDaily() {
         System.out.println("ETL RUN STARTED");
         etl.runDailyEtl();
