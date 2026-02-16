@@ -3,7 +3,7 @@ package rs.ac.uns.ftn.springsecurityexample.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.Set;
-
+import java.time.LocalDateTime;
 public class PostRequest {
 
     @NotBlank(message = "Title is required")
@@ -16,6 +16,8 @@ public class PostRequest {
     private Set<String> tags;
 
     private String location;
+    //Ako je null, onda je odmah dostupan
+    private LocalDateTime scheduledAt;
 
     public String getTitle() {
         return title;
@@ -48,5 +50,8 @@ public class PostRequest {
     public void setLocation(String location) {
         this.location = location;
     }
+
+    public LocalDateTime getScheduledAt() { return scheduledAt; }
+    public void setScheduledAt(LocalDateTime scheduledAt) { this.scheduledAt = scheduledAt; }
 }
 

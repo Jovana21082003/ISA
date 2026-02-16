@@ -48,6 +48,15 @@ public class Post {
     @Column(nullable = false)
     private Long viewCount = 0L;
 
+    //Koje je zakazano vreme za obavljivanje posta
+    private LocalDateTime scheduledAt;
+
+    // Kada je post postao dostupan
+    private LocalDateTime publishedAt;
+
+    // Trajanje videa u sekundama
+    private Long durationSeconds;
+
     public Post() {
         this.createdAt = LocalDateTime.now();
         this.tags = new HashSet<>();
@@ -149,5 +158,14 @@ public class Post {
     public void setViewCount(Long viewCount) {
         this.viewCount = viewCount;
     }
+
+    public LocalDateTime getScheduledAt() { return scheduledAt; }
+    public void setScheduledAt(LocalDateTime scheduledAt) { this.scheduledAt = scheduledAt; }
+
+    public LocalDateTime getPublishedAt() { return publishedAt; }
+    public void setPublishedAt(LocalDateTime publishedAt) { this.publishedAt = publishedAt; }
+
+    public Long getDurationSeconds() { return durationSeconds; }
+    public void setDurationSeconds(Long durationSeconds) { this.durationSeconds = durationSeconds; }
 }
 

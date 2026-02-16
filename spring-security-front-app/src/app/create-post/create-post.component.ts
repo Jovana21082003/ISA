@@ -29,7 +29,8 @@ export class CreatePostComponent implements OnInit {
     this.postForm = this.formBuilder.group({
       title: ['', [Validators.required, Validators.maxLength(255)]],
       description: ['', [Validators.maxLength(5000)]],
-      location: ['']
+      location: [''],
+      scheduledAt: ['']  
     });
   }
 
@@ -81,6 +82,7 @@ export class CreatePostComponent implements OnInit {
     }
   }
 
+  
   removeTag(tag: string): void {
     this.tags = this.tags.filter(t => t !== tag);
   }
@@ -110,8 +112,10 @@ export class CreatePostComponent implements OnInit {
       location: this.postForm.value.location || undefined,
       tags: this.tags.length > 0 ? this.tags : undefined
     };
-
-    this.postService.createPost(postRequest, this.thumbnailFile, this.videoFile)
+    
+    const scheduledAt = this.postForm.value.scheduledAt || undefined; 
+    
+    this.postService.createPost(postRequest, this.thumbnailFile, this.videoFile, scheduledAt)
       .subscribe({
         next: (response) => {
           this.isUploading = false;

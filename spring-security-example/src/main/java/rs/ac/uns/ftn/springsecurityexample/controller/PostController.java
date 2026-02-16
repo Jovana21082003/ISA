@@ -11,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 import rs.ac.uns.ftn.springsecurityexample.dto.PostRequest;
 import rs.ac.uns.ftn.springsecurityexample.dto.PostResponse;
 import rs.ac.uns.ftn.springsecurityexample.service.PostService;
-
+import rs.ac.uns.ftn.springsecurityexample.dto.PostWatchInfoResponse;
 import java.security.Principal;
 import java.util.List;
 
@@ -35,6 +35,7 @@ public class PostController {
             @RequestParam(value = "location", required = false) String location,
             @RequestParam("thumbnail") MultipartFile thumbnail,
             @RequestParam("video") MultipartFile video,
+            @RequestParam(value = "scheduledAt", required = false) String scheduledAtIso,
             Principal principal) {
 
         try {
@@ -42,6 +43,9 @@ public class PostController {
             request.setTitle(title);
             request.setDescription(description);
             request.setLocation(location);
+            if (scheduledAtIso != null && !scheduledAtIso.isBlank()) {
+                request.setScheduledAt(java.time.LocalDateTime.parse(scheduledAtIso));
+            }
 
             if (tagsJson != null && !tagsJson.isEmpty()) {
                 request.setTags(objectMapper.readValue(tagsJson, objectMapper.getTypeFactory().constructCollectionType(java.util.Set.class, String.class)));
@@ -50,7 +54,8 @@ public class PostController {
             PostResponse response = postService.createPost(request, thumbnail, video, principal.getName());
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).header("X-Error", e.getClass().getSimpleName()).build();
         }
     }
 
@@ -97,8 +102,9 @@ public class PostController {
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<PostResponse>> getUserPosts(@PathVariable Long userId) {
-        List<PostResponse> posts = postService.getUserPosts(userId);
+    public ResponseEntity<List<PostResponse>> getUserPosts(@PathVariable Long userId, Principal principal) {
+        String username = (principal != null) ? principal.getName() : null;
+        List<PostResponse> posts = postService.getUserPosts(userId, username);
         return ResponseEntity.ok(posts);
     }
 
@@ -123,6 +129,19 @@ public class PostController {
             return ResponseEntity.ok().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/{id}/watch-info")
+    public ResponseEntity<PostWatchInfoResponse> getWatchInfo(@PathVariable Long id, Principal principal) {
+        try {
+            String username = (principal != null) ? principal.getName() : null;
+            PostWatchInfoResponse info = postService.getWatchInfo(id, username);
+            return ResponseEntity.ok(info);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        } catch (SecurityException e) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
     }
 
