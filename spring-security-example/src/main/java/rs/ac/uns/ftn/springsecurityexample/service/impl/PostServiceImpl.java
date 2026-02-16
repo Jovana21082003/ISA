@@ -249,8 +249,17 @@ public class PostServiceImpl implements PostService {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
+        String path = (post.isThumbnailCompressed() && post.getCompressedThumbnailPath() != null
+                && !post.getCompressedThumbnailPath().isBlank())
+                ? post.getCompressedThumbnailPath()
+                : post.getThumbnailPath();
+        LocalDateTime cutoff = LocalDateTime.now().minusMonths(1);
         try {
-            Path filePath = this.fileStorageLocation.resolve("thumbnails").resolve(post.getThumbnailPath());
+            Path filePath = this.fileStorageLocation
+                    .resolve("thumbnails")
+                    .resolve(path)
+                    .normalize();
+
             return Files.readAllBytes(filePath);
         } catch (IOException ex) {
             throw new FileStorageException("Could not read thumbnail file", ex);
