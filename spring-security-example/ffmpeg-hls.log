@@ -1995,3 +1995,80 @@ frame=  320 fps=172 q=-1.0 Lsize=N/A time=00:00:10.60 bitrate=N/A speed= 5.7x el
 [libx264 @ 0x132f0e890] Weighted P-Frames: Y:0.0% UV:0.0%
 [libx264 @ 0x132f0e890] kb/s:2241.19
 [aac @ 0x132e4e5d0] Qavg: 65536.000
+ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1_3 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/videos/3d08d3cb-2550-45f6-8b95-28f04b16339e_video6.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : https://clipchamp.com
+    comment         : Create videos with https://clipchamp.com/en/video-editor - free online video editor, video compressor, video converter.
+  Duration: 00:00:11.23, start: 0.000000, bitrate: 2571 kb/s
+  Stream #0:0[0x1](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 852x480 [SAR 1:1 DAR 71:40], 2372 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 192 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> h264 (libx264))
+  Stream #0:1 -> #0:1 (aac (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 0x13f70e890] using SAR=1/1
+[libx264 @ 0x13f70e890] using cpu capabilities: ARMv8 NEON DotProd
+[libx264 @ 0x13f70e890] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x13f70e890] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=12 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=60 keyint_min=31 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, hls, to '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/master.m3u8':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    comment         : Create videos with https://clipchamp.com/en/video-editor - free online video editor, video compressor, video converter.
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264, yuv420p(tv, bt709/unknown/unknown, progressive), 1278x720 [SAR 1:1 DAR 71:40], q=2-31, 30 fps, 90k tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 libx264
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1(und): Audio: aac (LC), 48000 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.11.100 aac
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+[hls @ 0x13f70e020] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/seg_0000.ts' for writing
+frame=   61 fps=0.0 q=29.0 size=N/A time=00:00:01.96 bitrate=N/A speed=3.89x elapsed=0:00:00.50    [hls @ 0x13f70e020] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/seg_0001.ts' for writing
+frame=  153 fps=152 q=29.0 size=N/A time=00:00:05.03 bitrate=N/A speed=   5x elapsed=0:00:01.00    [hls @ 0x13f70e020] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/seg_0002.ts' for writing
+frame=  234 fps=155 q=29.0 size=N/A time=00:00:07.73 bitrate=N/A speed=5.11x elapsed=0:00:01.51    [hls @ 0x13f70e020] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/seg_0003.ts' for writing
+[hls @ 0x13f70e020] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/seg_0004.ts' for writing
+frame=  306 fps=152 q=29.0 size=N/A time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.01    [hls @ 0x13f70e020] Opening '/Users/jovanavlaskalic/Desktop/ISA/Youtubic-ISA/spring-security-example/uploads/hls/post-14/seg_0005.ts' for writing
+[out#0/hls @ 0x600002748000] video:2826KiB audio:3KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  337 fps=157 q=-1.0 Lsize=N/A time=00:00:11.16 bitrate=N/A speed= 5.2x elapsed=0:00:02.14    
+[libx264 @ 0x13f70e890] frame I:6     Avg QP:21.47  size: 45435
+[libx264 @ 0x13f70e890] frame P:114   Avg QP:24.08  size: 14563
+[libx264 @ 0x13f70e890] frame B:217   Avg QP:25.64  size:  4425
+[libx264 @ 0x13f70e890] consecutive B-frames: 11.9%  4.2%  8.0% 76.0%
+[libx264 @ 0x13f70e890] mb I  I16..4: 17.9% 53.4% 28.8%
+[libx264 @ 0x13f70e890] mb P  I16..4: 10.7% 25.1%  1.9%  P16..4: 21.2% 12.0%  4.5%  0.0%  0.0%    skip:24.6%
+[libx264 @ 0x13f70e890] mb B  I16..4:  2.7%  3.2%  0.2%  B16..8: 21.0%  6.2%  0.3%  direct: 4.0%  skip:62.5%  L0:40.6% L1:49.3% BI:10.1%
+[libx264 @ 0x13f70e890] 8x8 transform intra:62.4% inter:35.8%
+[libx264 @ 0x13f70e890] coded y,uvDC,uvAC intra: 40.2% 42.1% 14.2% inter: 5.1% 11.1% 0.8%
+[libx264 @ 0x13f70e890] i16 v,h,dc,p: 31% 32% 21% 16%
+[libx264 @ 0x13f70e890] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 13% 33% 26%  3%  6%  3%  7%  2%  7%
+[libx264 @ 0x13f70e890] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 17% 31% 16%  2% 11%  5% 10%  3%  5%
+[libx264 @ 0x13f70e890] i8c dc,h,v,p: 52% 27% 16%  4%
+[libx264 @ 0x13f70e890] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x13f70e890] kb/s:2060.25
+[aac @ 0x13f6466f0] Qavg: 65536.000
