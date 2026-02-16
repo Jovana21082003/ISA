@@ -5,7 +5,7 @@ import {Injectable} from '@angular/core';
 })
 export class ConfigService {
 
-  private base_url = 'http://localhost:8082';
+  private base_url = '192.168.1.102';
 
   private _api_url = this.base_url + '/api';
   private _auth_url = this.base_url + '/auth';
