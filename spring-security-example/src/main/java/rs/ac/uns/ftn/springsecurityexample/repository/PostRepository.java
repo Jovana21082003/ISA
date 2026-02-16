@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import rs.ac.uns.ftn.springsecurityexample.model.Post;
+import java.time.LocalDateTime;
 
 import java.util.List;
 import java.util.Optional;
@@ -30,5 +31,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     // svi postovi tog user-a (za njegov profil)
     @Query("SELECT p FROM Post p WHERE p.user.id = :userId ORDER BY p.createdAt DESC")
     List<Post> findUserAllOrderByCreatedAtDesc(@Param("userId") Long userId);
+
+    List<Post> findByThumbnailCompressedFalseAndCreatedAtBefore(LocalDateTime cutoff);
+
 }
 

@@ -27,6 +27,15 @@ public class Post {
     @Column(nullable = false)
     private String thumbnailPath;
 
+    @Column
+    private String compressedThumbnailPath;
+
+    @Column(nullable = false)
+    private boolean thumbnailCompressed = false;
+
+    @Column
+    private LocalDateTime thumbnailCompressedAt;
+
     @Column(nullable = false)
     private String videoPath;
 
@@ -182,5 +191,29 @@ public class Post {
 
     public Long getDurationSeconds() { return durationSeconds; }
     public void setDurationSeconds(Long durationSeconds) { this.durationSeconds = durationSeconds; }
+
+    public String getCompressedThumbnailPath() {
+        return compressedThumbnailPath;
+    }
+
+    public void setCompressedThumbnailPath(String compressedThumbnailPath) {
+        this.compressedThumbnailPath = compressedThumbnailPath;
+    }
+
+    public boolean isThumbnailCompressed() {
+        return thumbnailCompressed;
+    }
+
+    public void setThumbnailCompressed(boolean thumbnailCompressed) {
+        this.thumbnailCompressed = thumbnailCompressed;
+    }
+
+    public LocalDateTime getThumbnailCompressedAt() {
+        return thumbnailCompressedAt;
+    }
+
+    public void setThumbnailCompressedAt(LocalDateTime thumbnailCompressedAt) {
+        this.thumbnailCompressedAt = thumbnailCompressedAt;
+    }
 }
 
