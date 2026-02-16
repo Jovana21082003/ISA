@@ -1,5 +1,5 @@
 package rs.ac.uns.ftn.springsecurityexample.service.impl;
-
+import java.time.Duration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -17,6 +17,8 @@ import rs.ac.uns.ftn.springsecurityexample.repository.PostRepository;
 import rs.ac.uns.ftn.springsecurityexample.service.PostService;
 import rs.ac.uns.ftn.springsecurityexample.service.UserService;
 import rs.ac.uns.ftn.springsecurityexample.repository.PostLikeRepository;
+import rs.ac.uns.ftn.springsecurityexample.repository.UserRepository;
+import rs.ac.uns.ftn.springsecurityexample.service.transcoding.FfmpegHlsTranscoder;
 import rs.ac.uns.ftn.springsecurityexample.dto.TranscodingJobMessage;
 import rs.ac.uns.ftn.springsecurityexample.model.TranscodingTask;
 import rs.ac.uns.ftn.springsecurityexample.repository.TranscodingTaskRepository;
@@ -35,7 +37,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.*;
 import java.util.stream.Collectors;
-
+import rs.ac.uns.ftn.springsecurityexample.dto.PostWatchInfoResponse;
 @Service
 public class PostServiceImpl implements PostService {
 
@@ -49,6 +51,9 @@ public class PostServiceImpl implements PostService {
     private PostLikeRepository postLikeRepository;
 
     @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
     private UserService userService;
 
     @Autowired
@@ -56,6 +61,9 @@ public class PostServiceImpl implements PostService {
 
     @Autowired
     private TranscodingPublisherService transcodingPublisher;
+
+    @Autowired
+    private FfmpegHlsTranscoder hlsTranscoder;
 
     private final Path fileStorageLocation;
     private final ExecutorService executorService;
@@ -66,6 +74,7 @@ public class PostServiceImpl implements PostService {
             Files.createDirectories(this.fileStorageLocation);
             Files.createDirectories(this.fileStorageLocation.resolve("videos"));
             Files.createDirectories(this.fileStorageLocation.resolve("thumbnails"));
+            Files.createDirectories(this.fileStorageLocation.resolve("hls"));
             Files.createDirectories(this.fileStorageLocation.resolve("transcoded"));
         } catch (Exception ex) {
             throw new FileStorageException("Could not create upload directory", ex);
@@ -105,6 +114,9 @@ public class PostServiceImpl implements PostService {
         post.setLocation(request.getLocation());
         post.setUser(user);
         post.setCreatedAt(LocalDateTime.now());
+        if (request.getScheduledAt() != null) {
+            post.setScheduledAt(request.getScheduledAt());
+        }
         post.setVideoSize(video.getSize());
         post.setThumbnailSize(thumbnail.getSize());
 
@@ -125,6 +137,34 @@ public class PostServiceImpl implements PostService {
 
             Post savedPost = postRepository.save(post);
 
+            // 1) input mp4 putanja
+            String inputMp4Path = this.fileStorageLocation
+                    .resolve("videos")
+                    .resolve(videoFileName)
+                    .toString();
+
+            long durationSec = hlsTranscoder.probeDurationSeconds(inputMp4Path);
+            savedPost.setDurationSeconds(durationSec);
+            savedPost = postRepository.save(savedPost);
+
+          // 2) output HLS folder (hls/post-<id>/...)
+            String hlsOutputDir = this.fileStorageLocation
+                    .resolve("hls")
+                    .resolve("post-" + savedPost.getId())
+                    .toString();
+
+         // ffmpeg -> pravi master.m3u8 + segmente
+            try {
+                hlsTranscoder.transcodeToHls720p(inputMp4Path, hlsOutputDir);
+            } catch (Exception e) {
+                // rollback fajlova koje si vec snimila
+                deleteFile(thumbnailFileName, "thumbnails");
+                deleteFile(videoFileName, "videos");
+                deleteHlsFolder(savedPost.getId());
+                throw new FileStorageException("Failed to transcode video to HLS", e);
+            }
+
+
             Path absInput = this.fileStorageLocation.resolve("videos").resolve(savedPost.getVideoPath());
 
             TranscodingTask task = new TranscodingTask();
@@ -138,11 +178,15 @@ public class PostServiceImpl implements PostService {
             savedPost.setTranscodingStatus(Post.TranscodingStatus.PENDING);
             postRepository.save(savedPost);
 
+            final Long postIdFinal = savedPost.getId();
+            final String inputPathFinal = absInput.toString();
+            final Long taskIdFinal = taskId;
+
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCommit() {
                     transcodingPublisher.publish(
-                            new TranscodingJobMessage(taskId, savedPost.getId(), absInput.toString())
+                            new TranscodingJobMessage(taskIdFinal, postIdFinal, inputPathFinal)
                     );
                 }
             });
@@ -176,6 +220,20 @@ public class PostServiceImpl implements PostService {
         }
     }
 
+    private void deleteHlsFolder(Long postId) {
+        try {
+            Path dir = this.fileStorageLocation.resolve("hls").resolve("post-" + postId);
+            if (!Files.exists(dir)) return;
+
+            // obrisi sve fajlove u folderu pa folder
+            Files.walk(dir)
+                    .sorted((a, b) -> b.compareTo(a)) // prvo fajlovi pa dir
+                    .forEach(p -> {
+                        try { Files.deleteIfExists(p); } catch (IOException ignored) {}
+                    });
+        } catch (IOException ignored) {
+        }
+    }
     private String storeFile(MultipartFile file, String subDirectory) {
         String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
 
@@ -204,7 +262,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponse> getAllPosts() {
-        return postRepository.findAllByOrderByCreatedAtDesc()
+        return postRepository.findAllAvailableOrderByCreatedAtDesc()
                 .stream()
                 .map(PostResponse::new)
                 .collect(Collectors.toList());
@@ -271,6 +329,11 @@ public class PostServiceImpl implements PostService {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
+        LocalDateTime now = LocalDateTime.now();
+        if (post.getScheduledAt() != null && now.isBefore(post.getScheduledAt())) {
+            throw new SecurityException("Video is not available yet.");
+        }
+
         try {
             Path filePath;
 
@@ -288,11 +351,21 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public List<PostResponse> getUserPosts(Long userId) {
-        return postRepository.findByUserIdOrderByCreatedAtDesc(userId)
-                .stream()
-                .map(PostResponse::new)
-                .collect(Collectors.toList());
+    public List<PostResponse> getUserPosts(Long userId, String username) {
+        boolean isOwner = false;
+
+        if (username != null) {
+
+            User me = userRepository.findByUsername(username);
+
+            isOwner = (me != null && me.getId().equals(userId));
+        }
+
+        List<Post> posts = isOwner
+                ? postRepository.findUserAllOrderByCreatedAtDesc(userId)          // vidi i scheduled
+                : postRepository.findUserAvailableOrderByCreatedAtDesc(userId);   // ne vidi scheduled u buducnosti
+
+        return posts.stream().map(PostResponse::new).collect(Collectors.toList());
     }
 
 
@@ -341,5 +414,56 @@ public class PostServiceImpl implements PostService {
         postRepository.save(post);
     }
 
+    @Override
+    public PostWatchInfoResponse getWatchInfo(Long postId, String username) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime scheduledAt = post.getScheduledAt();
+
+        // ako nije zakazan -> odmah ide u LIVE
+        if (scheduledAt == null) {
+            return new PostWatchInfoResponse(
+                    post.getId(),
+                    now,
+                    null,
+                    0L,
+                    PostWatchInfoResponse.State.LIVE
+            );
+        }
+
+        // jos nije vreme
+        if (now.isBefore(scheduledAt)) {
+            return new PostWatchInfoResponse(
+                    post.getId(),
+                    now,
+                    scheduledAt,
+                    0L,
+                    PostWatchInfoResponse.State.NOT_YET_AVAILABLE
+            );
+        }
+
+        long offsetSeconds = Duration.between(scheduledAt, now).getSeconds();
+
+        // na osnovu trajanja se postavi "ENDED"
+        if (post.getDurationSeconds() != null && offsetSeconds >= post.getDurationSeconds()) {
+            return new PostWatchInfoResponse(
+                    post.getId(),
+                    now,
+                    scheduledAt,
+                    offsetSeconds,
+                    PostWatchInfoResponse.State.ENDED
+            );
+        }
+
+        return new PostWatchInfoResponse(
+                post.getId(),
+                now,
+                scheduledAt,
+                offsetSeconds,
+                PostWatchInfoResponse.State.LIVE
+        );
+    }
 }
 

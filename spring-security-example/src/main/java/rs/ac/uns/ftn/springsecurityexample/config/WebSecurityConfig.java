@@ -113,6 +113,7 @@ public class WebSecurityConfig {
 						"/v3/api-docs/**",
 						"/v3/api-docs.yaml"
 				).permitAll()
+				.requestMatchers("/api/posts/*/hls/**").permitAll()
 			.requestMatchers("/h2-console/**").permitAll()	// /h2-console/** ako se koristi H2 baza)
 			.requestMatchers("/api/foo").permitAll()		// /api/foo
 			// ukoliko ne zelimo da koristimo @PreAuthorize anotacije nad metodama kontrolera, moze se iskoristiti hasRole() metoda da se ogranici

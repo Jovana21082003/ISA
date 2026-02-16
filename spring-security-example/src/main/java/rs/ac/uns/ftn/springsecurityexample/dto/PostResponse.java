@@ -21,8 +21,14 @@ public class PostResponse {
     private Long likeCount;
     private boolean likedByMe;
 
+
+    private LocalDateTime scheduledAt;
+    private LocalDateTime publishedAt;
+    private Long durationSeconds;
+
     private String transcodedVideoPath;
     private String transcodingStatus;
+
 
     public PostResponse() {
     }
@@ -39,6 +45,10 @@ public class PostResponse {
         this.videoSize = post.getVideoSize();
         this.thumbnailSize = post.getThumbnailSize();
         this.viewCount = post.getViewCount();
+
+        this.scheduledAt = post.getScheduledAt();
+        this.publishedAt = post.getPublishedAt();
+        this.durationSeconds = post.getDurationSeconds();
 
         this.likeCount = 0L;
         this.likedByMe = false;
@@ -141,10 +151,22 @@ public class PostResponse {
     public boolean isLikedByMe() { return likedByMe; }
     public void setLikedByMe(boolean likedByMe) { this.likedByMe = likedByMe; }
 
+
+    public LocalDateTime getScheduledAt() { return scheduledAt; }
+    public void setScheduledAt(LocalDateTime scheduledAt) { this.scheduledAt = scheduledAt; }
+
+    public LocalDateTime getPublishedAt() { return publishedAt; }
+    public void setPublishedAt(LocalDateTime publishedAt) { this.publishedAt = publishedAt; }
+
+    public Long getDurationSeconds() { return durationSeconds; }
+    public void setDurationSeconds(Long durationSeconds) { this.durationSeconds = durationSeconds; }
+
+
     public String getTranscodedVideoPath() { return transcodedVideoPath; }
     public void setTranscodedVideoPath(String transcodedVideoPath) { this.transcodedVideoPath = transcodedVideoPath; }
 
     public String getTranscodingStatus() { return transcodingStatus; }
     public void setTranscodingStatus(String transcodingStatus) { this.transcodingStatus = transcodingStatus; }
+
 }
 
