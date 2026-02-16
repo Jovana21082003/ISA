@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_package = "rs.ac.uns.ftn.springsecurityexample.proto";
+option java_outer_classname = "UploadEventProtos";
+
+message UploadEventProto {
+  int64 video_id = 1;
+  string title = 2;
+  string description = 3;
+  string filename = 4;
+  int64 size_in_bytes = 5;
+  string author_username = 6;
+  int64 author_id = 7;
+  int64 upload_time_millis = 8;
+}
+

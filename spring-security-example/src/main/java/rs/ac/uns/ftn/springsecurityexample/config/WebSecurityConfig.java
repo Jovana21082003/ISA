@@ -119,6 +119,8 @@ public class WebSecurityConfig {
 			// Dozvola za cluster i health check endpointe
 			.requestMatchers("/api/cluster/**").permitAll()
 			.requestMatchers("/actuator/**").permitAll()
+			// Dozvola za MQ performance test endpointe
+			.requestMatchers("/api/mq/**").permitAll()
 			// ukoliko ne zelimo da koristimo @PreAuthorize anotacije nad metodama kontrolera, moze se iskoristiti hasRole() metoda da se ogranici
 			// koji tip korisnika moze da pristupi odgovarajucoj ruti. Npr. ukoliko zelimo da definisemo da ruti 'admin' moze da pristupi
 			// samo korisnik koji ima rolu 'ADMIN', navodimo na sledeci nacin:
