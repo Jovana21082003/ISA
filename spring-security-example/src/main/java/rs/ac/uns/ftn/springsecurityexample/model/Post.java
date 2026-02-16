@@ -27,8 +27,26 @@ public class Post {
     @Column(nullable = false)
     private String thumbnailPath;
 
+    @Column
+    private String compressedThumbnailPath;
+
+    @Column(nullable = false)
+    private boolean thumbnailCompressed = false;
+
+    @Column
+    private LocalDateTime thumbnailCompressedAt;
+
     @Column(nullable = false)
     private String videoPath;
+
+    @Column
+    private String transcodedVideoPath;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TranscodingStatus transcodingStatus = TranscodingStatus.PENDING;
+
+    public enum TranscodingStatus { PENDING, PROCESSING, DONE, FAILED }
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -47,6 +65,15 @@ public class Post {
 
     @Column(nullable = false)
     private Long viewCount = 0L;
+
+    //Koje je zakazano vreme za obavljivanje posta
+    private LocalDateTime scheduledAt;
+
+    // Kada je post postao dostupan
+    private LocalDateTime publishedAt;
+
+    // Trajanje videa u sekundama
+    private Long durationSeconds;
 
     public Post() {
         this.createdAt = LocalDateTime.now();
@@ -148,6 +175,45 @@ public class Post {
 
     public void setViewCount(Long viewCount) {
         this.viewCount = viewCount;
+    }
+
+    public String getTranscodedVideoPath() { return transcodedVideoPath; }
+    public void setTranscodedVideoPath(String transcodedVideoPath) { this.transcodedVideoPath = transcodedVideoPath; }
+
+    public TranscodingStatus getTranscodingStatus() { return transcodingStatus; }
+    public void setTranscodingStatus(TranscodingStatus transcodingStatus) { this.transcodingStatus = transcodingStatus; }
+
+    public LocalDateTime getScheduledAt() { return scheduledAt; }
+    public void setScheduledAt(LocalDateTime scheduledAt) { this.scheduledAt = scheduledAt; }
+
+    public LocalDateTime getPublishedAt() { return publishedAt; }
+    public void setPublishedAt(LocalDateTime publishedAt) { this.publishedAt = publishedAt; }
+
+    public Long getDurationSeconds() { return durationSeconds; }
+    public void setDurationSeconds(Long durationSeconds) { this.durationSeconds = durationSeconds; }
+
+    public String getCompressedThumbnailPath() {
+        return compressedThumbnailPath;
+    }
+
+    public void setCompressedThumbnailPath(String compressedThumbnailPath) {
+        this.compressedThumbnailPath = compressedThumbnailPath;
+    }
+
+    public boolean isThumbnailCompressed() {
+        return thumbnailCompressed;
+    }
+
+    public void setThumbnailCompressed(boolean thumbnailCompressed) {
+        this.thumbnailCompressed = thumbnailCompressed;
+    }
+
+    public LocalDateTime getThumbnailCompressedAt() {
+        return thumbnailCompressedAt;
+    }
+
+    public void setThumbnailCompressedAt(LocalDateTime thumbnailCompressedAt) {
+        this.thumbnailCompressedAt = thumbnailCompressedAt;
     }
 }
 

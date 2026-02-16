@@ -56,7 +56,13 @@
             </mat-chip-option>
           </mat-chip-listbox>
         </div>
-
+<label>Scheduled publish time (optional)</label>
+<input
+  type="datetime-local"
+  formControlName="scheduledAt"
+  class="native-datetime"
+/>
+<small>If empty, video is available immediately.</small>
         <div class="file-upload-section">
           <div class="upload-box">
             <label class="upload-label">Thumbnail Image *</label>

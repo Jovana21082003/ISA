@@ -19,7 +19,7 @@ export class PostService {
     this.API_URL = this. configService.getApiUrl() + '/api/posts';
   }
 
-  createPost(postData: PostRequest, thumbnail: File, video: File): Observable<Post> {
+  createPost(postData: PostRequest, thumbnail: File, video: File, scheduledAt?: string): Observable<Post> {
     const formData = new FormData();
     formData.append('title', postData.title);
     formData.append('description', postData. description);
@@ -31,6 +31,9 @@ export class PostService {
     if (postData. location) {
       formData.append('location', postData. location);
     }
+     if (scheduledAt) {
+    formData.append('scheduledAt', scheduledAt); // npr "2026-02-15T20:30"
+  }
 
     formData. append('thumbnail', thumbnail);
     formData.append('video', video);
@@ -86,6 +89,15 @@ export class PostService {
     return this.http.post<void>(`${this.API_URL}/${postId}/views`, {});
   }
 
+  getWatchInfo(id: number): Observable<any> {
+    return this.http.get<any>(`${this.API_URL}/${id}/watch-info`, {
+      headers: this.getAuthHeaders()
+    });
+  }
+
+  getHlsMasterUrl(id: number): string {
+    return `${this.API_URL}/${id}/hls/master.m3u8`;
+  }
   private getAuthHeaders(): HttpHeaders {
     const token = localStorage. getItem('jwt');
     return new HttpHeaders({
@@ -96,4 +108,5 @@ export class PostService {
 getPopularPosts(): Observable<PopularPost[]> {
   return this.http.get<PopularPost[]>(`http://localhost:8082/api/posts/popular`);
 }
+
 }

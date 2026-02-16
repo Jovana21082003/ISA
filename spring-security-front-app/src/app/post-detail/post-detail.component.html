@@ -17,14 +17,26 @@
     </mat-card-header>
 
     <mat-card-content>
-      <div class="video-container" *ngIf="videoUrl">
-        <video controls [src]="videoUrl" class="video-player">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="video-container" *ngIf="!videoUrl && !isLoading">
-        <p>Loading video...</p>
-      </div>
+ <div class="video-container" *ngIf="post">
+  <video #videoEl controls class="video-player">
+    Your browser does not support the video tag.
+  </video>
+  <p *ngIf="playerState === 'ENDED'">
+  Live je završen i više nije dostupan.
+</p>
+
+  <p *ngIf="playerState === 'NOT_YET_AVAILABLE'">
+    Video još nije dostupan. Počinje u: {{ scheduledAtText }}
+  </p>
+
+ 
+
+
+
+  <p *ngIf="playerState === 'ERROR'">
+    Greška pri učitavanju videa.
+  </p>
+</div>
 
       <div class="post-meta">
         <div class="meta-item">

@@ -31,3 +31,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# logs
+*.log
+
+# mac
+.DS_Store
+
+# uploads storage
+spring-security-example/uploads/
+uploads/

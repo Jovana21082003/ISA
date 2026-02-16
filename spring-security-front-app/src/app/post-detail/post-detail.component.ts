@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -8,13 +8,30 @@ import { Post } from '../model/post.model';
 import { CommentService } from '../service/comment.service';
 import { Comment } from '../model/comment.model';
 import { FormControl, Validators } from '@angular/forms';
+import Hls from 'hls.js';
+import { interval, Subscription } from 'rxjs';
+
+type PlayerState = 'IDLE' | 'PROCESSING' | 'NOT_YET_AVAILABLE' | 'LIVE' | 'ENDED' | 'ERROR';
 
 @Component({
   selector: 'app-post-detail',
   templateUrl: './post-detail.component.html',
   styleUrls: ['./post-detail.component.css']
 })
-export class PostDetailComponent implements OnInit {
+
+
+export class PostDetailComponent implements OnInit, OnDestroy {
+  @ViewChild('videoEl', { static: false }) videoEl?: ElementRef<HTMLVideoElement>;
+
+   playerState: PlayerState = 'IDLE';
+  scheduledAtText: string = '';
+
+  private hls?: Hls;
+  private syncSub?: Subscription;
+  private postId!: number;
+  private latestOffsetSeconds = 0;
+  private playListenerAttached = false;
+  private onPlayHandler?: () => void;
 
   post:  Post | null = null;
   isLoading = true;
@@ -43,29 +60,213 @@ export class PostDetailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const postId = Number(this.route. snapshot.paramMap. get('id'));
-    if (postId) {
-      this.incrementViewCount(postId);
-      this.loadPost(postId);
-      this.loadComments(postId);
+    this.postId = Number(this.route.snapshot.paramMap.get('id'));
+    if (this.postId) {
+      this.incrementViewCount(this.postId);
+      this.loadPost(this.postId);
+      this.loadComments(this.postId);
     }
 }
 
+ngOnDestroy(): void {
+  this.destroyPlayer();
+}
+
+private destroyPlayer() {
+  this.syncSub?.unsubscribe();
+  this.syncSub = undefined;
+
+  if (this.hls) {
+    this.hls.destroy();
+    this.hls = undefined;
+  }
+
+  const video = this.videoEl?.nativeElement;
+
+  if (video) {
+    try {
+      video.pause();
+    } catch {}
+
+    video.removeAttribute('src');
+    video.load();
+    try { video.currentTime = 0; } catch {}
+
+    video.controls = true;
+
+    if (this.onPlayHandler) {
+      video.removeEventListener('play', this.onPlayHandler);
+    }
+  }
+
+  this.onPlayHandler = undefined;
+  this.playListenerAttached = false;
+}
+
+  
   loadPost(id: number): void {
     this.isLoading = true;
     this.postService.getPostById(id).subscribe({
       next: (post) => {
         this.post = post;
         this.isLoading = false;
-        this.loadVideo(id);
+
+        // umesto loadVideo(id):
+       setTimeout(() => this.setupHlsAndSync(id));
       },
-      error:  (error) => {
+      error: (error) => {
         this.errorMessage = 'Failed to load post';
         this.isLoading = false;
         console.error('Error loading post:', error);
       }
     });
   }
+
+  private lockPlayerEnded() {
+  const video = this.videoEl?.nativeElement;
+  if (!video) return;
+
+  // stop sync + detach HLS
+  this.destroyPlayer();
+
+  // očisti sve
+  try { video.pause(); } catch {}
+  video.removeAttribute('src');
+  video.load();
+
+  // opcionalno: disable controls
+  video.controls = false;
+}
+
+  private setupHlsAndSync(id: number) {
+    this.playerState = 'PROCESSING';
+
+    this.postService.getWatchInfo(id).subscribe({
+      next: (info) => {
+        // state: NOT_YET_AVAILABLE | LIVE | ENDED
+        if (info.state === 'NOT_YET_AVAILABLE') {
+          this.playerState = 'NOT_YET_AVAILABLE';
+          this.scheduledAtText = info.scheduledAt ? this.formatDate(info.scheduledAt) : '';
+          return;
+        }
+
+        if (info.state === 'ENDED') {
+          this.playerState = 'ENDED';
+            this.lockPlayerEnded();
+            return;
+        }
+
+        
+        const video = this.videoEl?.nativeElement;
+        if (!video) return;
+
+        const hlsUrl = this.postService.getHlsMasterUrl(id);
+         
+        // uvek update-uj latest offset
+this.latestOffsetSeconds = Number(info.offsetSeconds ?? 0);
+
+// ukloni stari handler ako postoji (da ne bude dupliranja)
+if (this.onPlayHandler) {
+  video.removeEventListener('play', this.onPlayHandler);
+}
+
+// napravi novi handler koji seek-uje NA TRENUTAK klika Play
+this.onPlayHandler = () => {
+  this.postService.getWatchInfo(id).subscribe(info2 => {
+    this.latestOffsetSeconds = Number(info2.offsetSeconds ?? 0);
+    video.currentTime = this.latestOffsetSeconds;
+  });
+};
+
+video.addEventListener('play', this.onPlayHandler);
+this.playListenerAttached = true;
+        
+        if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = hlsUrl;
+        } else if (Hls.isSupported()) {
+          this.hls = new Hls({
+            lowLatencyMode: true,
+            backBufferLength: 30
+          });
+
+          this.hls.loadSource(hlsUrl);
+          this.hls.attachMedia(video);
+
+          this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            this.playerState = info.state; 
+          });
+
+          // Ako HLS nije spreman (master.m3u8 404) -> retry
+          this.hls.on(Hls.Events.ERROR, (_, data) => {
+            if (data?.response?.code === 404) {
+              this.playerState = 'PROCESSING';
+              this.retryHlsLater(id);
+            } else {
+              console.error('HLS error', data);
+              this.playerState = 'ERROR';
+            }
+          });
+        } else {
+          this.playerState = 'ERROR';
+          console.error('HLS not supported in this browser');
+          return;
+        }
+
+        // 3) Periodična sinhronizacija (svakih 10s)
+        this.startSyncLoop(id);
+      },
+      error: (err) => {
+        console.error('watch-info error', err);
+        this.playerState = 'ERROR';
+      }
+    });
+  }
+
+  private retryHlsLater(id: number) {
+    // očisti stari player
+    this.destroyPlayer();
+
+    // ponovi nakon 2s
+    setTimeout(() => this.setupHlsAndSync(id), 2000);
+  }
+
+private startSyncLoop(id: number) {
+  const video = this.videoEl?.nativeElement;
+  if (!video) return;
+
+  this.syncSub?.unsubscribe();
+  this.syncSub = interval(10000).subscribe(() => {
+    this.postService.getWatchInfo(id).subscribe({
+      next: (info) => {
+        // uvek čuvaj latest offset
+        this.latestOffsetSeconds = Number(info.offsetSeconds ?? 0);
+
+        if (info.state === 'NOT_YET_AVAILABLE') {
+          this.playerState = 'NOT_YET_AVAILABLE';
+          return;
+        }
+
+        if (info.state === 'ENDED') {
+          this.playerState = 'ENDED';
+          this.lockPlayerEnded();
+          return;
+        }
+
+        // LIVE
+        this.playerState = info.state;
+
+        if (!video.paused) {
+          const drift = video.currentTime - this.latestOffsetSeconds;
+          if (Math.abs(drift) > 2) {
+            video.currentTime = this.latestOffsetSeconds;
+          }
+        }
+      },
+      error: (e) => console.error('sync watch-info error', e)
+    });
+  });
+}
+
 
   loadVideo(id: number): void {
     this.postService.getVideo(id).subscribe({
@@ -252,4 +453,5 @@ export class PostDetailComponent implements OnInit {
   }
   this.router.navigate(['/user', userId]);
 }
+
 }
