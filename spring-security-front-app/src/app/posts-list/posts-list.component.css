@@ -132,5 +132,9 @@ mat-card-content {
     align-items: flex-start;
     gap: 1rem;
   }
+
+  .popular-section {
+  margin-bottom: 3rem;
+}
 }
 

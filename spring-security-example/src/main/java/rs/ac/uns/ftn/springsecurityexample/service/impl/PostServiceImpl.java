@@ -18,6 +18,13 @@ import rs.ac.uns.ftn.springsecurityexample.repository.PostRepository;
 import rs.ac.uns.ftn.springsecurityexample.service.PostService;
 import rs.ac.uns.ftn.springsecurityexample.service.UserService;
 import rs.ac.uns.ftn.springsecurityexample.repository.PostLikeRepository;
+import rs.ac.uns.ftn.springsecurityexample.dto.PopularPostResponse;
+import rs.ac.uns.ftn.springsecurityexample.model.PostViewEvent;
+import rs.ac.uns.ftn.springsecurityexample.repository.PostViewEventRepository;
+import rs.ac.uns.ftn.springsecurityexample.repository.PopularVideosRunRepository;
+import rs.ac.uns.ftn.springsecurityexample.repository.PopularVideosEntryRepository;
+import rs.ac.uns.ftn.springsecurityexample.model.PopularVideosRun;
+import rs.ac.uns.ftn.springsecurityexample.model.PopularVideosEntry;
 import rs.ac.uns.ftn.springsecurityexample.repository.UserRepository;
 import rs.ac.uns.ftn.springsecurityexample.service.transcoding.FfmpegHlsTranscoder;
 import rs.ac.uns.ftn.springsecurityexample.dto.TranscodingJobMessage;
@@ -56,6 +63,12 @@ public class PostServiceImpl implements PostService {
 
     @Autowired
     private UserService userService;
+    @Autowired
+    private PostViewEventRepository postViewEventRepository;
+    @Autowired
+    private PopularVideosRunRepository popularRunRepository;
+    @Autowired
+    private PopularVideosEntryRepository popularEntryRepository;
 
     @Autowired
     private TranscodingTaskRepository transcodingTaskRepository;
@@ -413,6 +426,23 @@ public class PostServiceImpl implements PostService {
 
         post.setViewCount(post.getViewCount() + 1);
         postRepository.save(post);
+        postViewEventRepository.save(new PostViewEvent(post, LocalDateTime.now()));
+    }
+
+    @Override
+    public List<PopularPostResponse> getPopularFromLastRun() {
+        PopularVideosRun lastRun = popularRunRepository.findTopByOrderByRunAtDesc()
+                .orElse(null);
+
+        if (lastRun == null) {
+            return List.of(); // nema jos ETL run-a
+        }
+
+        List<PopularVideosEntry> entries = popularEntryRepository.findByRunIdOrderByRankAsc(lastRun.getId());
+
+        return entries.stream()
+                .map(e -> new PopularPostResponse(new PostResponse(e.getPost()), e.getScore(), e.getRank()))
+                .collect(Collectors.toList());
     }
 
     @Override

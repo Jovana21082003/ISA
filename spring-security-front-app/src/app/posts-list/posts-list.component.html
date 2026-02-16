@@ -1,3 +1,57 @@
+<!-- Popular videos -->
+<div class="popular-section">
+
+  <div class="header-section">
+    <h2>Popular videos (Top 3)</h2>
+  </div>
+
+  <div *ngIf="isPopularLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isPopularLoading && popularPosts.length === 0" class="no-posts">
+    <p>No popular posts available</p>
+  </div>
+
+  <div class="posts-grid" *ngIf="!isPopularLoading && popularPosts.length > 0">
+    <mat-card *ngFor="let p of popularPosts"
+              class="post-card"
+              (click)="viewPost(p.post.id)">
+
+      <img mat-card-image
+           [src]="getThumbnailUrl(p.post.id)"
+           [alt]="p.post.title"
+           class="post-thumbnail">
+
+      <mat-card-header>
+        <mat-card-title>
+          #{{p.rank}} — {{p.post.title}}
+        </mat-card-title>
+        <mat-card-subtitle>
+          by {{p.post.username}}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="post-info">
+          <div class="info-item">
+            <mat-icon>trending_up</mat-icon>
+            <span>Score: {{p.score}}</span>
+          </div>
+
+          <div class="info-item">
+            <mat-icon>visibility</mat-icon>
+            <span>{{p.post.viewCount}} views</span>
+          </div>
+        </div>
+      </mat-card-content>
+
+    </mat-card>
+  </div>
+
+</div>
+
+
 <div class="posts-list-container">
   <div class="header-section">
     <h1>Posts</h1>

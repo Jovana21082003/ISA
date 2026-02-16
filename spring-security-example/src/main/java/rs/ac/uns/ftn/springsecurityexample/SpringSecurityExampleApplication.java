@@ -14,6 +14,7 @@ import rs.ac.uns.ftn.springsecurityexample.sync.ReplicaSyncProperties;
 @EnableScheduling
 @EnableCaching
 @EnableRetry
+
 public class SpringSecurityExampleApplication {
 
 	public static void main(String[] args) {

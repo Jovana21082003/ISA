@@ -150,3 +150,13 @@ mat-card-content {
     width: 100%;
   }
 }
+
+.popular-section {
+  margin-bottom: 2rem;
+}
+
+.popular-section h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+}

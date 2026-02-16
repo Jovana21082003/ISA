@@ -107,6 +107,7 @@ public class WebSecurityConfig {
 
 		http.authorizeHttpRequests(auth -> auth
 			.requestMatchers("/auth/**").permitAll()		// /auth/**
+			.requestMatchers("/ws/**").permitAll()
 				.requestMatchers(
 						"/swagger-ui.html",
 						"/swagger-ui/**",
@@ -137,6 +138,8 @@ public class WebSecurityConfig {
 			.requestMatchers(HttpMethod.GET, "/api/user/*/public").permitAll()
 			// Dozvola za replica endpointe
 			.requestMatchers("/api/replicas/**").permitAll()
+				.requestMatchers("/actuator/health").permitAll()
+				.requestMatchers("/actuator/prometheus").permitAll()
 			// Ovim smo dozvolili pristup statickim resursima aplikacije
 			.requestMatchers(
 				"/favicon.ico",
