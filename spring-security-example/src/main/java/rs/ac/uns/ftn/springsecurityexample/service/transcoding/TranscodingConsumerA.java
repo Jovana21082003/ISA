@@ -64,15 +64,16 @@ public class TranscodingConsumerA {
         post.setTranscodingStatus(Post.TranscodingStatus.PROCESSING);
         postRepo.save(post);
 
-        Path input = Paths.get(job.getInputPath());
+        Path uploadsRoot = Paths.get("uploads").toAbsolutePath().normalize();
+        Path input = uploadsRoot.resolve(job.getInputPath()).normalize();
 
         // uploads/transcoded/video_{postId}_480p.mp4
-        Path uploadsDir = input.getParent().getParent(); // uploads/
-        Path transcodedDir = uploadsDir.resolve("transcoded");
+        Path transcodedDir = uploadsRoot.resolve("transcoded");
         Files.createDirectories(transcodedDir);
 
         String fileName = "video_" + post.getId() + "_480p.mp4";
         Path output = transcodedDir.resolve(fileName);
+
         ffmpeg.transcodeToMp4_480p(input.toString(), output.toString());
 
         post.setTranscodedVideoPath("transcoded/" + fileName);
