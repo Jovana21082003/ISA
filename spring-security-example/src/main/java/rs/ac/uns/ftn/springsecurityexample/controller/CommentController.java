@@ -1,8 +1,11 @@
 package rs.ac.uns.ftn.springsecurityexample.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import rs.ac.uns.ftn.springsecurityexample.service.CommentService;
+import rs.ac.uns.ftn.springsecurityexample.service.PostService;
 import rs.ac.uns.ftn.springsecurityexample.dto.CommentDto;
 import org.springframework.data.domain.*;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -15,6 +18,12 @@ import java.util.Map;
 public class CommentController {
 
     private final CommentService commentService;
+
+    @Autowired
+    private PostService postService;
+
+    @Autowired
+    private SimpMessagingTemplate messagingTemplate;
 
     public CommentController(CommentService commentService) {
         this.commentService = commentService;
@@ -43,6 +52,17 @@ public class CommentController {
         }
 
         CommentDto comment = commentService.addComment(postId, body. get("text"), principal.getName());
+
+        // If this is a scheduled video in premiere mode, broadcast the comment via WebSocket
+        try {
+            if (postService.isInPremiereMode(postId)) {
+                messagingTemplate.convertAndSend("/topic/premiere/" + postId + "/comments", comment);
+            }
+        } catch (Exception e) {
+            // Log error but don't fail the request if WebSocket broadcast fails
+            System.err.println("Failed to broadcast comment via WebSocket: " + e.getMessage());
+        }
+
         return ResponseEntity.ok(comment);
     }
 }
