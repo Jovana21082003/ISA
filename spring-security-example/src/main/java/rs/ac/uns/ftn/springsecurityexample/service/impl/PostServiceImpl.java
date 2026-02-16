@@ -1,6 +1,7 @@
 package rs.ac.uns.ftn.springsecurityexample.service.impl;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -68,8 +69,8 @@ public class PostServiceImpl implements PostService {
     private final Path fileStorageLocation;
     private final ExecutorService executorService;
 
-    public PostServiceImpl() {
-        this.fileStorageLocation = Paths.get("uploads").toAbsolutePath().normalize();
+    public PostServiceImpl(@Value("${file.storage.path:uploads}") String storagePath) {
+        this.fileStorageLocation = Paths.get(storagePath).toAbsolutePath().normalize();
         try {
             Files.createDirectories(this.fileStorageLocation);
             Files.createDirectories(this.fileStorageLocation.resolve("videos"));
