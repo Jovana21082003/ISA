@@ -182,11 +182,11 @@ public class PostServiceImpl implements PostService {
 
 
             if (!isScheduled) {
-                Path absInput = this.fileStorageLocation.resolve("videos").resolve(savedPost.getVideoPath());
+                String relativeInputPath = "videos/" + savedPost.getVideoPath();
 
                 TranscodingTask task = new TranscodingTask();
                 task.setPostId(savedPost.getId());
-                task.setInputPath(absInput.toString());
+                task.setInputPath(relativeInputPath);
                 task.setStatus(TranscodingTask.Status.PENDING);
 
                 task = transcodingTaskRepository.save(task);
@@ -195,7 +195,7 @@ public class PostServiceImpl implements PostService {
                 postRepository.save(savedPost);
 
                 final Long postIdFinal = savedPost.getId();
-                final String inputPathFinal = absInput.toString();
+                final String inputPathFinal = relativeInputPath;
                 final Long taskIdFinal = task.getId();
 
                 TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -360,8 +360,11 @@ public class PostServiceImpl implements PostService {
 
             if (post.getTranscodingStatus() == Post.TranscodingStatus.DONE
                     && post.getTranscodedVideoPath() != null) {
+
+                System.out.println("USING TRANSCODED: " + post.getTranscodedVideoPath());
                 filePath = this.fileStorageLocation.resolve(post.getTranscodedVideoPath());
             } else {
+                System.out.println("USING ORIGINAL: " + post.getVideoPath());
                 filePath = this.fileStorageLocation.resolve("videos").resolve(post.getVideoPath());
             }
 
