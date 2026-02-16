@@ -961,3 +961,147 @@ frame=19558 fps=377 q=-1.0 Lsize=   44317KiB time=00:10:52.51 bitrate= 556.4kbit
 [libx264 @ 000001a6f50832c0] Weighted P-Frames: Y:3.1% UV:1.3%
 [libx264 @ 000001a6f50832c0] kb/s:420.85
 [aac @ 000001a6f5c17480] Qavg: 2595.118
+ffmpeg version 8.0.1-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15.2.0 (Rev8, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Andjela\Desktop\ISA\Youtubic-ISA\spring-security-example\uploads\videos\60c4be0a-9bcf-40f7-8043-9b8b8250dd5f_855282-hd_1280_720_25fps.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: mp42mp41isomavc1
+    creation_time   : 2017-02-16T21:59:31.000000Z
+  Duration: 00:00:12.97, start: 0.000000, bitrate: 2763 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 2504 kb/s, 25 fps, 25 tbr, 25 tbn (default)
+    Metadata:
+      creation_time   : 2017-02-16T21:59:31.000000Z
+      handler_name    : L-SMASH Video Handler
+      vendor_id       : [0][0][0][0]
+      encoder         : AVC Coding
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 255 kb/s (default)
+    Metadata:
+      creation_time   : 2017-02-16T21:59:31.000000Z
+      handler_name    : L-SMASH Audio Handler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> h264 (libx264))
+  Stream #0:1 -> #0:1 (aac (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 000001476c7ef240] using SAR=1280/1281
+[libx264 @ 000001476c7ef240] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000001476c7ef240] profile High, level 3.0, 4:2:0, 8-bit
+[libx264 @ 000001476c7ef240] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=15 lookahead_threads=3 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'C:\Users\Andjela\Desktop\ISA\Youtubic-ISA\spring-security-example\uploads\transcoded\video_1_480p.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: mp42mp41isomavc1
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 854x480 [SAR 1280:1281 DAR 16:9], q=2-31, 25 fps, 12800 tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 libx264
+      creation_time   : 2017-02-16T21:59:31.000000Z
+      handler_name    : L-SMASH Video Handler
+      vendor_id       : [0][0][0][0]
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.11.100 aac
+      creation_time   : 2017-02-16T21:59:31.000000Z
+      handler_name    : L-SMASH Audio Handler
+      vendor_id       : [0][0][0][0]
+frame=  163 fps=0.0 q=28.0 size=     768KiB time=00:00:06.44 bitrate= 977.0kbits/s speed=12.2x elapsed=0:00:00.52    frame=  305 fps=291 q=28.0 size=    1280KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.04    [out#0/mp4 @ 000001476c871000] video:1414KiB audio:206KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.685436%
+frame=  324 fps=303 q=-1.0 Lsize=    1631KiB time=00:00:12.88 bitrate=1037.6kbits/s speed=  12x elapsed=0:00:01.06    
+[libx264 @ 000001476c7ef240] frame I:2     Avg QP:22.28  size: 33843
+[libx264 @ 000001476c7ef240] frame P:82    Avg QP:24.28  size:  9660
+[libx264 @ 000001476c7ef240] frame B:240   Avg QP:26.19  size:  2447
+[libx264 @ 000001476c7ef240] consecutive B-frames:  1.2%  0.0%  0.0% 98.8%
+[libx264 @ 000001476c7ef240] mb I  I16..4: 16.5% 38.9% 44.6%
+[libx264 @ 000001476c7ef240] mb P  I16..4:  7.4% 14.2%  4.0%  P16..4: 40.5% 15.7%  7.6%  0.0%  0.0%    skip:10.7%
+[libx264 @ 000001476c7ef240] mb B  I16..4:  0.5%  2.6%  0.3%  B16..8: 21.2%  6.7%  0.6%  direct:12.6%  skip:55.4%  L0:38.9% L1:46.5% BI:14.5%
+[libx264 @ 000001476c7ef240] 8x8 transform intra:59.8% inter:47.9%
+[libx264 @ 000001476c7ef240] coded y,uvDC,uvAC intra: 57.5% 76.6% 18.4% inter: 8.4% 26.2% 0.1%
+[libx264 @ 000001476c7ef240] i16 v,h,dc,p: 16% 37%  7% 39%
+[libx264 @ 000001476c7ef240] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 14% 28% 11%  6%  8%  6% 10%  7%  9%
+[libx264 @ 000001476c7ef240] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 13% 27% 10%  8%  9%  6% 11%  6% 10%
+[libx264 @ 000001476c7ef240] i8c dc,h,v,p: 45% 25% 18% 13%
+[libx264 @ 000001476c7ef240] Weighted P-Frames: Y:4.9% UV:0.0%
+[libx264 @ 000001476c7ef240] kb/s:893.24
+[aac @ 000001476c85d280] Qavg: 1082.457
+ffmpeg version 8.0.1-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15.2.0 (Rev8, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\Andjela\Desktop\ISA\Youtubic-ISA\spring-security-example\uploads\videos\e9a45904-2d36-4eb7-ae34-34b3010940e4_2025-09-26 16-23-49.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Duration: 00:00:43.13, start: 0.000000, bitrate: 282 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 145 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> h264 (libx264))
+  Stream #0:1 -> #0:1 (aac (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 000002ecbe90c940] using SAR=1280/1281
+[libx264 @ 000002ecbe90c940] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000002ecbe90c940] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 000002ecbe90c940] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=15 lookahead_threads=3 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'C:\Users\Andjela\Desktop\ISA\Youtubic-ISA\spring-security-example\uploads\transcoded\video_2_480p.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 854x480 [SAR 1280:1281 DAR 16:9], q=2-31, 30 fps, 15360 tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 libx264
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.11.100 aac
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+frame=  252 fps=0.0 q=29.0 size=       0KiB time=00:00:08.33 bitrate=   0.0kbits/s speed=16.1x elapsed=0:00:00.51    frame=  579 fps=563 q=29.0 size=     256KiB time=00:00:19.23 bitrate= 109.1kbits/s speed=18.7x elapsed=0:00:01.02    frame=  905 fps=588 q=29.0 size=     512KiB time=00:00:30.10 bitrate= 139.4kbits/s speed=19.6x elapsed=0:00:01.53    [out#0/mp4 @ 000002ecbe39ef00] video:318KiB audio:678KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 4.798167%
+frame= 1294 fps=626 q=-1.0 Lsize=    1043KiB time=00:00:43.00 bitrate= 198.7kbits/s speed=20.8x elapsed=0:00:02.06    
+[libx264 @ 000002ecbe90c940] frame I:6     Avg QP:16.38  size: 37926
+[libx264 @ 000002ecbe90c940] frame P:330   Avg QP:24.19  size:   183
+[libx264 @ 000002ecbe90c940] frame B:958   Avg QP:31.33  size:    38
+[libx264 @ 000002ecbe90c940] consecutive B-frames:  0.9%  0.8%  0.9% 97.4%
+[libx264 @ 000002ecbe90c940] mb I  I16..4: 59.5%  3.2% 37.3%
+[libx264 @ 000002ecbe90c940] mb P  I16..4:  0.4%  0.0%  0.1%  P16..4:  0.3%  0.1%  0.0%  0.0%  0.0%    skip:99.0%
+[libx264 @ 000002ecbe90c940] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.1%  0.0%  0.0%  direct: 0.0%  skip:99.8%  L0:52.2% L1:44.8% BI: 2.9%
+[libx264 @ 000002ecbe90c940] 8x8 transform intra:4.3% inter:17.2%
+[libx264 @ 000002ecbe90c940] coded y,uvDC,uvAC intra: 31.1% 30.9% 25.4% inter: 0.1% 0.1% 0.0%
+[libx264 @ 000002ecbe90c940] i16 v,h,dc,p: 60% 39%  0%  0%
+[libx264 @ 000002ecbe90c940] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 17% 59% 16%  1%  1%  1%  1%  0%  3%
+[libx264 @ 000002ecbe90c940] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 23% 37% 13%  3%  4%  4%  7%  3%  6%
+[libx264 @ 000002ecbe90c940] i8c dc,h,v,p: 55% 35%  8%  2%
+[libx264 @ 000002ecbe90c940] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 000002ecbe90c940] kb/s:60.22
+[aac @ 000002ecbe3e6700] Qavg: 368.838
