@@ -17,6 +17,13 @@ import rs.ac.uns.ftn.springsecurityexample.repository.PostRepository;
 import rs.ac.uns.ftn.springsecurityexample.service.PostService;
 import rs.ac.uns.ftn.springsecurityexample.service.UserService;
 import rs.ac.uns.ftn.springsecurityexample.repository.PostLikeRepository;
+import rs.ac.uns.ftn.springsecurityexample.dto.TranscodingJobMessage;
+import rs.ac.uns.ftn.springsecurityexample.model.TranscodingTask;
+import rs.ac.uns.ftn.springsecurityexample.repository.TranscodingTaskRepository;
+import rs.ac.uns.ftn.springsecurityexample.service.TranscodingPublisherService;
+
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -41,9 +48,14 @@ public class PostServiceImpl implements PostService {
     @Autowired
     private PostLikeRepository postLikeRepository;
 
-
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private TranscodingTaskRepository transcodingTaskRepository;
+
+    @Autowired
+    private TranscodingPublisherService transcodingPublisher;
 
     private final Path fileStorageLocation;
     private final ExecutorService executorService;
@@ -54,6 +66,7 @@ public class PostServiceImpl implements PostService {
             Files.createDirectories(this.fileStorageLocation);
             Files.createDirectories(this.fileStorageLocation.resolve("videos"));
             Files.createDirectories(this.fileStorageLocation.resolve("thumbnails"));
+            Files.createDirectories(this.fileStorageLocation.resolve("transcoded"));
         } catch (Exception ex) {
             throw new FileStorageException("Could not create upload directory", ex);
         }
@@ -111,6 +124,29 @@ public class PostServiceImpl implements PostService {
             post.setVideoPath(videoFileName);
 
             Post savedPost = postRepository.save(post);
+
+            Path absInput = this.fileStorageLocation.resolve("videos").resolve(savedPost.getVideoPath());
+
+            TranscodingTask task = new TranscodingTask();
+            task.setPostId(savedPost.getId());
+            task.setInputPath(absInput.toString());
+            task.setStatus(TranscodingTask.Status.PENDING);
+
+            task = transcodingTaskRepository.save(task);
+            Long taskId = task.getId();
+
+            savedPost.setTranscodingStatus(Post.TranscodingStatus.PENDING);
+            postRepository.save(savedPost);
+
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    transcodingPublisher.publish(
+                            new TranscodingJobMessage(taskId, savedPost.getId(), absInput.toString())
+                    );
+                }
+            });
+
             return new PostResponse(savedPost);
 
         } catch (TimeoutException e) {
@@ -227,7 +263,15 @@ public class PostServiceImpl implements PostService {
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
         try {
-            Path filePath = this.fileStorageLocation.resolve("videos").resolve(post.getVideoPath());
+            Path filePath;
+
+            if (post.getTranscodingStatus() == Post.TranscodingStatus.DONE
+                    && post.getTranscodedVideoPath() != null) {
+                filePath = this.fileStorageLocation.resolve(post.getTranscodedVideoPath());
+            } else {
+                filePath = this.fileStorageLocation.resolve("videos").resolve(post.getVideoPath());
+            }
+
             return Files.readAllBytes(filePath);
         } catch (IOException ex) {
             throw new FileStorageException("Could not read video file", ex);

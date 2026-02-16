@@ -21,6 +21,9 @@ public class PostResponse {
     private Long likeCount;
     private boolean likedByMe;
 
+    private String transcodedVideoPath;
+    private String transcodingStatus;
+
     public PostResponse() {
     }
 
@@ -39,6 +42,9 @@ public class PostResponse {
 
         this.likeCount = 0L;
         this.likedByMe = false;
+
+        this.transcodedVideoPath = post.getTranscodedVideoPath();
+        this.transcodingStatus = post.getTranscodingStatus() != null ? post.getTranscodingStatus().name() : null;
     }
 
     public Long getId() {
@@ -135,5 +141,10 @@ public class PostResponse {
     public boolean isLikedByMe() { return likedByMe; }
     public void setLikedByMe(boolean likedByMe) { this.likedByMe = likedByMe; }
 
+    public String getTranscodedVideoPath() { return transcodedVideoPath; }
+    public void setTranscodedVideoPath(String transcodedVideoPath) { this.transcodedVideoPath = transcodedVideoPath; }
+
+    public String getTranscodingStatus() { return transcodingStatus; }
+    public void setTranscodingStatus(String transcodingStatus) { this.transcodingStatus = transcodingStatus; }
 }
 
