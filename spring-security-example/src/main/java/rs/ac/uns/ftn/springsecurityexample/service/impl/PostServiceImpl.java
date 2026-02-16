@@ -506,5 +506,35 @@ public class PostServiceImpl implements PostService {
                 PostWatchInfoResponse.State.LIVE
         );
     }
+
+    @Override
+    public boolean isInPremiereMode(Long postId) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        // If no scheduled time, it's not a premiere
+        if (post.getScheduledAt() == null) {
+            return false;
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime scheduledAt = post.getScheduledAt();
+
+        // If not yet started, not in premiere mode
+        if (now.isBefore(scheduledAt)) {
+            return false;
+        }
+
+        // If video has ended, not in premiere mode
+        if (post.getDurationSeconds() != null) {
+            LocalDateTime premiereEnd = scheduledAt.plusSeconds(post.getDurationSeconds());
+            if (now.isAfter(premiereEnd)) {
+                return false;
+            }
+        }
+
+        // Video is scheduled and currently playing (in premiere window)
+        return true;
+    }
 }
 

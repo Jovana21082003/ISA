@@ -15,6 +15,7 @@ import rs.ac.uns.ftn.springsecurityexample.dto.PostWatchInfoResponse;
 import rs.ac.uns.ftn.springsecurityexample.dto.PopularPostResponse;
 import java.security.Principal;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping(value = "/api/posts")
@@ -149,6 +150,16 @@ public class PostController {
             return ResponseEntity.notFound().build();
         } catch (SecurityException e) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+    }
+
+    @GetMapping("/{id}/premiere-mode")
+    public ResponseEntity<Map<String, Boolean>> isInPremiereMode(@PathVariable Long id) {
+        try {
+            boolean inPremiereMode = postService.isInPremiereMode(id);
+            return ResponseEntity.ok(Map.of("isInPremiereMode", inPremiereMode));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
         }
     }
 
