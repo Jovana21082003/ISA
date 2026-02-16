@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../service';
 import { UserService } from '../service/user.service';
+import { WatchPartyService } from 'src/app/service/watch-party.service';
 
 @Component({
   selector: 'app-header',
@@ -13,7 +14,8 @@ export class HeaderComponent implements OnInit {
   constructor(
     private userService: UserService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private watchPartyService: WatchPartyService
   ) { }
 
   ngOnInit() {
@@ -41,5 +43,11 @@ export class HeaderComponent implements OnInit {
     } else {
       this.router.navigate(['/']);
     }
+  }
+
+  createWatchParty() {
+    this.watchPartyService.createRoom().subscribe(res => {
+      this.router.navigate(['/watch-party', res.roomId]);
+    });
   }
 }

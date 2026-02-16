@@ -107,6 +107,7 @@ public class WebSecurityConfig {
 
 		http.authorizeHttpRequests(auth -> auth
 			.requestMatchers("/auth/**").permitAll()		// /auth/**
+			.requestMatchers("/ws/**").permitAll()
 				.requestMatchers(
 						"/swagger-ui.html",
 						"/swagger-ui/**",
