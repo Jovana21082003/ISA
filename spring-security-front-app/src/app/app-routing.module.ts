@@ -8,6 +8,7 @@ import { CreatePostComponent } from './create-post/create-post.component';
 import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostDetailComponent } from './post-detail/post-detail.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
+import { WatchPartyRoomComponent } from './watch-party/watch-party-room.component';
 
 const routes: Routes = [
   //javne rute
@@ -43,6 +44,11 @@ const routes: Routes = [
     component: PostsListComponent,
      canActivate: [authGuard]
   },
+  { path: 'watch-party/:roomId', 
+    component: WatchPartyRoomComponent,
+    //canActivate: [authGuard] 
+     },
+
 ];
 
 @NgModule({

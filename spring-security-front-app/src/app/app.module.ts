@@ -16,6 +16,7 @@ import { SignUpComponent } from './sign-up/sign-up.component';
 import { CreatePostComponent } from './create-post/create-post.component';
 import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostDetailComponent } from './post-detail/post-detail.component';
+import { WatchPartyRoomComponent } from './watch-party/watch-party-room.component';
 
 import { ApiService } from './service/api.service';
 import { FooService } from './service/foo.service';
@@ -39,7 +40,8 @@ import { UserProfileComponent } from './user-profile/user-profile.component';
     CreatePostComponent,
     PostsListComponent,
     PostDetailComponent,
-    UserProfileComponent
+    UserProfileComponent,
+    WatchPartyRoomComponent
   ],
   imports: [
     BrowserModule,
