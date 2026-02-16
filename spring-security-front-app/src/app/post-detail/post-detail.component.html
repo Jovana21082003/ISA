@@ -11,32 +11,32 @@
   <mat-card *ngIf="!isLoading && post" class="post-card">
     <mat-card-header>
       <mat-card-title>{{post.title}}</mat-card-title>
-      <mat-card-subtitle>by  <a class="author-link" (click)="goToUserProfile(post. userId, $event)">
+      <mat-card-subtitle>by  <a class="author-link" (click)="goToUserProfile(post.userId, $event)">
       {{ post.username }}
     </a></mat-card-subtitle>
     </mat-card-header>
 
     <mat-card-content>
- <div class="video-container" *ngIf="post">
-  <video #videoEl controls class="video-player">
-    Your browser does not support the video tag.
-  </video>
-  <p *ngIf="playerState === 'ENDED'">
-  Live je završen i više nije dostupan.
-</p>
+      <div class="video-container" *ngIf="post">
+     <video #videoEl [src]="getVideoUrl()" controls></video>
 
-  <p *ngIf="playerState === 'NOT_YET_AVAILABLE'">
-    Video još nije dostupan. Počinje u: {{ scheduledAtText }}
-  </p>
+        <!-- Ove poruke se prikazuju SAMO za zakazane postove -->
+        <p *ngIf="post.scheduled && playerState === 'ENDED'"  >
+          Live je završen i više nije dostupan.
+        </p>
 
- 
+        <p *ngIf="post.scheduled && playerState === 'NOT_YET_AVAILABLE'">
+          Video još nije dostupan. Počinje u: {{ scheduledAtText }}
+        </p>
 
+        <p *ngIf="post.scheduled && playerState === 'PROCESSING'">
+          Video se priprema, molimo sačekajte...
+        </p>
 
-
-  <p *ngIf="playerState === 'ERROR'">
-    Greška pri učitavanju videa.
-  </p>
-</div>
+        <p *ngIf="playerState === 'ERROR'">
+          Greška pri učitavanju videa.
+        </p>
+      </div>
 
       <div class="post-meta">
         <div class="meta-item">
@@ -52,6 +52,12 @@
         <div class="meta-item">
           <mat-icon>video_library</mat-icon>
           <span>{{formatFileSize(post.videoSize)}}</span>
+        </div>
+
+        <!-- Opcionalno: oznaka da je post zakazan -->
+        <div class="meta-item" *ngIf="post.scheduled && post.scheduledAt">
+          <mat-icon>event</mat-icon>
+          <span>Zakazano: {{formatDate(post.scheduledAt)}}</span>
         </div>
       </div>
 
@@ -117,13 +123,12 @@
         <mat-card class="comment-card" *ngFor="let comment of comments">
           <div class="comment-header">
              <a class="comment-author" (click)="goToUserProfile(comment.userId, $event)">
-        {{ comment.username }}
-      </a>
+              {{ comment.username }}
+            </a>
             <span>{{ formatDate(comment.createdAt) }}</span>
           </div>
           <p>{{ comment.text }}</p>
         </mat-card>
-
 
         <button
           *ngIf="hasMoreComments"
@@ -137,4 +142,3 @@
     </mat-card-content>
   </mat-card>
 </div>
-
