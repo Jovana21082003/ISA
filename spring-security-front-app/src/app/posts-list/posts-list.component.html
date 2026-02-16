@@ -10,7 +10,7 @@
   </div>
 
   <div *ngIf="!isPopularLoading && popularPosts.length === 0" class="no-posts">
-    <p>Nema dovoljno podataka za popularne videe.</p>
+    <p>No popular posts available</p>
   </div>
 
   <div class="posts-grid" *ngIf="!isPopularLoading && popularPosts.length > 0">
