@@ -12,6 +12,7 @@ import rs.ac.uns.ftn.springsecurityexample.sync.ReplicaSyncProperties;
 @EnableConfigurationProperties(ReplicaSyncProperties.class)
 @EnableScheduling
 @EnableCaching
+
 public class SpringSecurityExampleApplication {
 
 	public static void main(String[] args) {

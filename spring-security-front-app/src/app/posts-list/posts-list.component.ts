@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { PostService } from '../service/post.service';
 import { Post } from '../model/post.model';
-
+import { PopularPost } from '../model/popular-post';
 @Component({
   selector: 'app-posts-list',
   templateUrl: './posts-list.component.html',
@@ -13,6 +13,8 @@ export class PostsListComponent implements OnInit {
 
   posts: Post[] = [];
   isLoading = true;
+  popularPosts: PopularPost[] = [];
+  isPopularLoading = false;
   errorMessage: string | null = null;
   thumbnailUrls: Map<number, SafeUrl> = new Map();
 
@@ -24,7 +26,24 @@ export class PostsListComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadPosts();
+    this.loadPopularPosts();
   }
+
+  loadPopularPosts(): void {
+  this.isPopularLoading = true;
+
+  this.postService.getPopularPosts().subscribe({
+    next: (res) => {
+      console.log('POPULAR RESPONSE:', res);
+      this.popularPosts = res ?? [];
+      this.isPopularLoading = false;
+    },
+    error: (err) => {
+      console.error('POPULAR ERROR:', err);
+      this.isPopularLoading = false;
+    }
+  });
+}
 
   loadPosts(): void {
     this.isLoading = true;

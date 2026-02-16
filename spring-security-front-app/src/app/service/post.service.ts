@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ConfigService } from './config.service';
 import { Post, PostRequest } from '../model/post.model';
+import { PopularPost } from '../model/popular-post';
 
 @Injectable({
   providedIn: 'root'
@@ -104,5 +105,8 @@ export class PostService {
     });
   }
 
-  
+getPopularPosts(): Observable<PopularPost[]> {
+  return this.http.get<PopularPost[]>(`http://localhost:8082/api/posts/popular`);
+}
+
 }

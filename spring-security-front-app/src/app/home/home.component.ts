@@ -4,6 +4,7 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { PostService } from '../service/post.service';
 import { AuthService } from '../service/auth.service';
 import { Post } from '../model/post.model';
+import { PopularPost } from '../model/popular-post';
 
 @Component({
   selector: 'app-home',
@@ -13,7 +14,9 @@ import { Post } from '../model/post.model';
 export class HomeComponent implements OnInit {
 
   posts: Post[] = [];
+  popularPosts: PopularPost[] = [];
   isLoading = true;
+  isPopularLoading = false;
   errorMessage: string | null = null;
   thumbnailUrls: Map<number, SafeUrl> = new Map();
 
@@ -24,16 +27,41 @@ export class HomeComponent implements OnInit {
     public authService: AuthService
   ) {}
 
-  ngOnInit(): void {
-    this.loadPosts();
+isLogged = false;
+
+ngOnInit(): void {
+  this.isLogged = this.authService.isLoggedIn();
+  this.loadPosts();
+
+  if (this.isLogged) {
+    this.loadPopularPosts();
   }
+}
+
+loadPopularPosts(): void {
+  this.isPopularLoading = true;
+  console.log('CALLING /popular...');
+
+  this.postService.getPopularPosts().subscribe({
+    next: (popular) => {
+      console.log('POPULAR RESPONSE:', popular);
+      this.popularPosts = popular ?? [];
+      this.isPopularLoading = false;
+    },
+    error: (err) => {
+      console.error('POPULAR ERROR:', err);
+      this.isPopularLoading = false;
+    }
+  });
+}
+
 
   loadPosts(): void {
     this.isLoading = true;
     this.postService.getAllPosts().subscribe({
       next: (posts) => {
         this.posts = posts;
-        this. isLoading = false;
+        this.isLoading = false;
         this.loadThumbnails();
       },
       error: (error) => {
@@ -63,7 +91,7 @@ export class HomeComponent implements OnInit {
   }
 
   viewPost(postId: number): void {
-    this. router.navigate(['/post', postId]);
+    this.router.navigate(['/post', postId]);
   }
 
   createPost(): void {
@@ -71,7 +99,7 @@ export class HomeComponent implements OnInit {
   }
 
   goToLogin(): void {
-    this. router.navigate(['/login']);
+    this.router.navigate(['/login']);
   }
 
   goToSignup(): void {
