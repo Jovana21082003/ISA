@@ -39,7 +39,7 @@ public class PopularityEtlServiceImpl implements PopularityEtlService {
     @Transactional
     public void runDailyEtl() {
 
-        // 1) izracunaj top 3 (last 7 days, weighted)
+        // 1) top 3 (last 7 days, weighted)
         String sql = """
          with daily as (
                    select
@@ -70,10 +70,10 @@ public class PopularityEtlServiceImpl implements PopularityEtlService {
                 new PostScoreRow(rs.getLong("post_id"), rs.getDouble("score"))
         );
 
-        // 2) upisi run
+
         PopularVideosRun run = runRepo.save(new PopularVideosRun(LocalDateTime.now()));
 
-        // 3) upisi entries (rank 1..3)
+
         int rank = 1;
         for (PostScoreRow row : top) {
             Post post = postRepo.findById(row.postId())

@@ -5,8 +5,10 @@ import {Injectable} from '@angular/core';
 })
 export class ConfigService {
 
-  private _api_url = 'http://localhost:8082/api';
-  private _auth_url = 'http://localhost:8082/auth';
+  private base_url = 'http://localhost:8082';
+
+  private _api_url = this.base_url + '/api';
+  private _auth_url = this.base_url + '/auth';
   private _user_url = this._api_url + '/user';
 
   private _login_url = this._auth_url + '/login';
@@ -40,6 +42,6 @@ export class ConfigService {
   }
 
   getApiUrl(): string {
-    return 'http://localhost:8082';
+    return this.base_url;
   }
 }

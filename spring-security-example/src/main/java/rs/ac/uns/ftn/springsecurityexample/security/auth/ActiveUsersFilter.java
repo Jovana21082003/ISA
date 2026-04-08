@@ -27,7 +27,6 @@ public class ActiveUsersFilter extends OncePerRequestFilter {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.isAuthenticated() && auth.getName() != null) {
-            // auth.getName() je često username/email; može i userId ako ga tako mapiraš
             tracker.markActive(auth.getName());
         }
 

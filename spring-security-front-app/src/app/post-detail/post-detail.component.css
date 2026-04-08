@@ -161,5 +161,12 @@ mat-card-title {
     max-height: 400px;
   }
 
+.video-live::-webkit-media-controls-timeline {
+  display: none !important;
+}
+.video-live::-webkit-media-controls-seek-back-button {
+  display: none !important;
+}
+
 }
 

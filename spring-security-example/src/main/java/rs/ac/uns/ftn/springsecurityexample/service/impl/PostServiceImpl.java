@@ -131,6 +131,7 @@ public class PostServiceImpl implements PostService {
         if (request.getScheduledAt() != null) {
             post.setScheduledAt(request.getScheduledAt());
         }
+        boolean isScheduled = (request.getScheduledAt() != null);
         post.setVideoSize(video.getSize());
         post.setThumbnailSize(thumbnail.getSize());
 
@@ -151,7 +152,7 @@ public class PostServiceImpl implements PostService {
 
             Post savedPost = postRepository.save(post);
 
-            // 1) input mp4 putanja
+
             String inputMp4Path = this.fileStorageLocation
                     .resolve("videos")
                     .resolve(videoFileName)
@@ -161,49 +162,55 @@ public class PostServiceImpl implements PostService {
             savedPost.setDurationSeconds(durationSec);
             savedPost = postRepository.save(savedPost);
 
-          // 2) output HLS folder (hls/post-<id>/...)
-            String hlsOutputDir = this.fileStorageLocation
-                    .resolve("hls")
-                    .resolve("post-" + savedPost.getId())
-                    .toString();
 
-         // ffmpeg -> pravi master.m3u8 + segmente
-            try {
-                hlsTranscoder.transcodeToHls720p(inputMp4Path, hlsOutputDir);
-            } catch (Exception e) {
-                // rollback fajlova koje si vec snimila
-                deleteFile(thumbnailFileName, "thumbnails");
-                deleteFile(videoFileName, "videos");
-                deleteHlsFolder(savedPost.getId());
-                throw new FileStorageException("Failed to transcode video to HLS", e);
+            if (isScheduled) {
+                String hlsOutputDir = this.fileStorageLocation
+                        .resolve("hls")
+                        .resolve("post-" + savedPost.getId())
+                        .toString();
+
+                try {
+                    hlsTranscoder.transcodeToHls720p(inputMp4Path, hlsOutputDir);
+
+                } catch (Exception e) {
+                    deleteFile(thumbnailFileName, "thumbnails");
+                    deleteFile(videoFileName, "videos");
+                    deleteHlsFolder(savedPost.getId());
+                    throw new FileStorageException("Failed to transcode video to HLS", e);
+                }
             }
 
 
-            Path absInput = this.fileStorageLocation.resolve("videos").resolve(savedPost.getVideoPath());
+            if (!isScheduled) {
+                String relativeInputPath = "videos/" + savedPost.getVideoPath();
 
-            TranscodingTask task = new TranscodingTask();
-            task.setPostId(savedPost.getId());
-            task.setInputPath(absInput.toString());
-            task.setStatus(TranscodingTask.Status.PENDING);
+                TranscodingTask task = new TranscodingTask();
+                task.setPostId(savedPost.getId());
+                task.setInputPath(relativeInputPath);
+                task.setStatus(TranscodingTask.Status.PENDING);
 
-            task = transcodingTaskRepository.save(task);
-            Long taskId = task.getId();
+                task = transcodingTaskRepository.save(task);
 
-            savedPost.setTranscodingStatus(Post.TranscodingStatus.PENDING);
-            postRepository.save(savedPost);
+                savedPost.setTranscodingStatus(Post.TranscodingStatus.PENDING);
+                postRepository.save(savedPost);
 
-            final Long postIdFinal = savedPost.getId();
-            final String inputPathFinal = absInput.toString();
-            final Long taskIdFinal = taskId;
+                final Long postIdFinal = savedPost.getId();
+                final String inputPathFinal = relativeInputPath;
+                final Long taskIdFinal = task.getId();
 
-            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-                @Override
-                public void afterCommit() {
-                    transcodingPublisher.publish(
-                            new TranscodingJobMessage(taskIdFinal, postIdFinal, inputPathFinal)
-                    );
-                }
-            });
+                TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                    @Override
+                    public void afterCommit() {
+                        transcodingPublisher.publish(
+                                new TranscodingJobMessage(taskIdFinal, postIdFinal, inputPathFinal)
+                        );
+                    }
+                });
+            } else {
+
+                savedPost.setTranscodingStatus(Post.TranscodingStatus.DONE); // ili null / N/A
+                savedPost = postRepository.save(savedPost);
+            }
 
             return new PostResponse(savedPost);
 
@@ -239,9 +246,9 @@ public class PostServiceImpl implements PostService {
             Path dir = this.fileStorageLocation.resolve("hls").resolve("post-" + postId);
             if (!Files.exists(dir)) return;
 
-            // obrisi sve fajlove u folderu pa folder
+
             Files.walk(dir)
-                    .sorted((a, b) -> b.compareTo(a)) // prvo fajlovi pa dir
+                    .sorted((a, b) -> b.compareTo(a))
                     .forEach(p -> {
                         try { Files.deleteIfExists(p); } catch (IOException ignored) {}
                     });
@@ -353,8 +360,11 @@ public class PostServiceImpl implements PostService {
 
             if (post.getTranscodingStatus() == Post.TranscodingStatus.DONE
                     && post.getTranscodedVideoPath() != null) {
+
+                System.out.println("USING TRANSCODED: " + post.getTranscodedVideoPath());
                 filePath = this.fileStorageLocation.resolve(post.getTranscodedVideoPath());
             } else {
+                System.out.println("USING ORIGINAL: " + post.getVideoPath());
                 filePath = this.fileStorageLocation.resolve("videos").resolve(post.getVideoPath());
             }
 
@@ -376,8 +386,8 @@ public class PostServiceImpl implements PostService {
         }
 
         List<Post> posts = isOwner
-                ? postRepository.findUserAllOrderByCreatedAtDesc(userId)          // vidi i scheduled
-                : postRepository.findUserAvailableOrderByCreatedAtDesc(userId);   // ne vidi scheduled u buducnosti
+                ? postRepository.findUserAllOrderByCreatedAtDesc(userId)
+                : postRepository.findUserAvailableOrderByCreatedAtDesc(userId);
 
         return posts.stream().map(PostResponse::new).collect(Collectors.toList());
     }
@@ -495,6 +505,36 @@ public class PostServiceImpl implements PostService {
                 offsetSeconds,
                 PostWatchInfoResponse.State.LIVE
         );
+    }
+
+    @Override
+    public boolean isInPremiereMode(Long postId) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+
+        // If no scheduled time, it's not a premiere
+        if (post.getScheduledAt() == null) {
+            return false;
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime scheduledAt = post.getScheduledAt();
+
+        // If not yet started, not in premiere mode
+        if (now.isBefore(scheduledAt)) {
+            return false;
+        }
+
+        // If video has ended, not in premiere mode
+        if (post.getDurationSeconds() != null) {
+            LocalDateTime premiereEnd = scheduledAt.plusSeconds(post.getDurationSeconds());
+            if (now.isAfter(premiereEnd)) {
+                return false;
+            }
+        }
+
+        // Video is scheduled and currently playing (in premiere window)
+        return true;
     }
 }
 

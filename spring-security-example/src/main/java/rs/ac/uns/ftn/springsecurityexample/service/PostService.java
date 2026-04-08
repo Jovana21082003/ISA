@@ -20,5 +20,6 @@ public interface PostService {
     void incrementViewCount(Long postId);
     List<PopularPostResponse> getPopularFromLastRun();
     PostWatchInfoResponse getWatchInfo(Long postId, String username);
+    boolean isInPremiereMode(Long postId);
 }
 

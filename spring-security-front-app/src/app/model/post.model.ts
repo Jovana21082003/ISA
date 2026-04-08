@@ -12,6 +12,8 @@ export interface Post {
   viewCount: number;
   likeCount: number;
   likedByMe: boolean;
+  scheduled: boolean;    
+  scheduledAt: any; 
 }
 
 export interface PostRequest {
